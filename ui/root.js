@@ -300,6 +300,9 @@ setInterval(tick, 1000);
 // the stored number of the `.ref` whose base key matches, within the same
 // layer. Ids are namespaced with the layer prefix so the duplicated almanac /
 // cosmos content never collides.
+//
+// An h2 / h3 takes its id from `data-ref` when it has one (e.g.
+// `data-ref="fictSM"` → `alm-fictSM`), otherwise from a slug of its text.
 let refs = {};
 
 function toRoman(n) {
@@ -339,7 +342,7 @@ function initRef(p) {
     article.querySelectorAll('h2, h3, .ref').forEach(function (el) {
         if (el.tagName === 'H2') {
             let text = el.textContent;
-            let id = slug(text);
+            let id = el.dataset.ref ? p + '-' + el.dataset.ref : slug(text);
             el.id = id;
             let display = '';
             if (el.classList.contains('num')) {
@@ -354,7 +357,7 @@ function initRef(p) {
 
         } else if (el.tagName === 'H3') {
             let text = el.textContent;
-            let id = slug(text);
+            let id = el.dataset.ref ? p + '-' + el.dataset.ref : slug(text);
             el.id = id;
             let prefix = '';
             if (el.classList.contains('num')) {

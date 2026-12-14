@@ -7,13 +7,13 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="description" content="How stiffness, damping, and inertia govern every moving thing in the universe — an interactive introduction to the dynamics of motion." />
+  <meta name="description" content="How stiffness, damping, and inertia govern every moving thing in the universe." />
   <link rel="canonical" href="https://anroleroux.co.za/bm1.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Anro le Roux" />
   <meta property="og:locale" content="en_ZA" />
   <meta property="og:title" content="Basics of Motion — Anro le Roux" />
-  <meta property="og:description" content="How stiffness, damping, and inertia govern every moving thing in the universe — an interactive introduction to the dynamics of motion." />
+  <meta property="og:description" content="How stiffness, damping, and inertia govern every moving thing in the universe." />
   <meta property="og:url" content="https://anroleroux.co.za/bm1.html" />
   <meta property="og:image" content="https://anroleroux.co.za/og.png" />
   <meta property="og:image:width" content="2400" />
@@ -22,17 +22,17 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://anroleroux.co.za/og.png" />
   <meta name="twitter:title" content="Basics of Motion — Anro le Roux" />
-  <meta name="twitter:description" content="How stiffness, damping, and inertia govern every moving thing in the universe — an interactive introduction to the dynamics of motion." />
+  <meta name="twitter:description" content="How stiffness, damping, and inertia govern every moving thing in the universe." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Article",
     "image": "https://anroleroux.co.za/og.png",
     "headline": "Basics of Motion",
-    "description": "How stiffness, damping, and inertia govern every moving thing in the universe — an interactive introduction to the dynamics of motion.",
+    "description": "How stiffness, damping, and inertia govern every moving thing in the universe.",
     "url": "https://anroleroux.co.za/bm1.html",
     "mainEntityOfPage": "https://anroleroux.co.za/bm1.html",
-    "datePublished": "2026-07-01",
+    "datePublished": "2026-12-14",
     "author": { "@type": "Person", "name": "Anro le Roux", "url": "https://anroleroux.co.za/" },
     "publisher": { "@type": "Person", "name": "Anro le Roux" }
   }
@@ -148,11 +148,11 @@
     <div class="art-meta-bar">
       <div class="art-meta-item">
         <span>published</span>
-        <span class="art-meta-val">2026-06-03</span>
+        <span class="art-meta-val">2026-12-14</span>
       </div>
       <div class="art-meta-item">
         <span>version</span>
-        <span class="art-meta-val">v0.1.0</span>
+        <span class="art-meta-val">v1.0</span>
       </div>
       <div class="art-meta-item art-visits" hidden>
         <span>visits</span>
@@ -165,15 +165,15 @@
 
     <article class="art-body">
       <section>
-        <p>Beauty is often simple ideas that can have complex and widely applicable results. I believe this subject is one such example. A third of this post is intended to be understandable to anyone that is interested. My engineering colleagues may find this annoyingly basic, but, revisiting the basics is not necessarily a bad thing.</p>
+        <p>Beauty is often simple ideas that can have complex and widely applicable results. I believe this subject is one such example. The bulk of this post is intended to be understandable to anyone that is interested. My engineering colleagues may find this annoyingly basic, but, revisiting the basics is not necessarily a bad thing.</p>
         <p>Imagine a fictional particle that has no mass, suspended in the vacuum of space. Such a particle has no inertia (requires no energy to get it moving), no friction or resistance against anything (nothing to prevent it from moving) and is not connected to anything that will pull it back to its original location. If we apply even the tiniest force, it will shoot away infinitely far in an infinitesimal short period of time. There is nothing governing its motion.</p>
         <div class="art-fig"><div class="charta ungoverned-fig"></div></div>
-        <div class="figure-numbering ref num" data-fig="no-gov" data-label="Figure"><p>The same force step applied to a completely ungoverned particle — no stiffness, no damping, no mass. The instant the force is applied the position shoots to infinity and stays there. With no restoring force and no resistance, there is nothing to bring it back.</p></div>
+        <div class="figure-numbering ref num" data-fig="no-gov" data-label="Figure"><p>A step-up-down force applied to a completely ungoverned particle — no stiffness, no damping, no mass. The instant the force is applied, the position shoots to infinity.</p></div>
       </section>
       <section>
         <h2 class="num">Governing Interactions</h2>
         <p><span class="figure-number" data-fid="no-gov">Figure</span> show how the ungoverned particle, not only moved instantly infinitely far (the arrow pointing to infinity), it also instantly moved at an infinite velocity (vertical lines), as well as instantly had an infinite acceleration (the sharp bent) as long as the force acted upon it. Fortunately all matter has mass, making it lazy to change a state of stasis or motion.</p>
-        <p>The mass, or more generally referred to as inertia makes the bends rounder as listed in <span class="figure-number" data-fid="govs">Table</span>. Additionally friction is all around us, dissipating kinetic energy into everything moving objects touches. It limits the speed that can be reached, reducing the gradient. But forces that strive to reduce displacement will be the starting consideration.</p>
+        <p>The mass, or more generally referred to as inertia, makes the bends rounder as listed in <span class="figure-number" data-fid="govs">Table</span>. Additionally friction is all around us, dissipating kinetic energy into everything moving objects touches. It limits the speed that can be reached, reducing the gradient. But forces that strive to reduce displacement will be the starting consideration.</p>
         <table class="gov-table">
           <thead>
             <tr>
@@ -185,7 +185,7 @@
           <tbody>
             <tr>
               <td>Displacement</td>
-              <td>Connection between bodies</td>
+              <td>Connections between bodies</td>
               <td>Limited displacement</td>
             </tr>
             <tr>
@@ -214,8 +214,8 @@
         <div class="art-fig"><div class="charta force-resp-fig"></div></div>
         <div class="figure-numbering ref num" data-fig="fictSgraph" data-label="Figure"><p>A step-up-down force applied on an object only governed by stiffness. The position responds instantaneously and proportionally, mirroring the form of the force exactly.</p></div>
         <p><span class="figure-number" data-fid="fictSgraph">Figure</span> shows how applying a force to the particle now will displace it proportional to the force. It instantaneously moves to the equilibrium distance between the acting force and the constraining spring force. The position is now governed but it still reaches infinite speeds and acceleration. The graph still has both the vertical gradient and sharp bents.</p>
-        <h3 class="num">Velocity Constrains</h3>
-        <p>The second law of thermodynamics says that entropy always increases. If entropy is defined as the spread of energy one can see how any moving object spreads its kinetic energy to the surroundings. Everything that moves bumps into air molecules or scraps along surfaces. Even rolling ball bearings compress the crystal lattice in their races, absorbing some of the briefly stored potential energy and converting it into heat.</p>
+        <h3 class="num">Velocity Constraints</h3>
+        <p>The second law of thermodynamics states that entropy always increases. If entropy is defined as the spread of energy one can see how any moving object spreads its kinetic energy to its surroundings. Everything that moves, bumps into air molecules or scraps along surfaces. Even rolling ball bearings compress the crystal lattice in their races, absorbing some of the briefly stored potential energy and converting it into heat.</p>
         <p>The resistance to motion (or velocity) becomes intuitively more as speed increases. This is called damping, but there are also different types of velocity constraints. Air resistance is a resisting force proportional to velocity squared. Friction force between two surfaces is usually modeled as a constant resisting force. However, for low Reynolds numbers like viscous oil flowing laminarly through an orifice in a damper, the damping resistance force is linearly proportional to velocity.</p>
         <p>\[F = cv\]</p>
         <p>With only damping applied to the <span class="figure-number" data-fid="no-gov">Figure</span> particle, its velocity is limited. Displacement wise, it can still move infinitely far (exhibit rigid body motion) but gets stopped by damping when no force is applied to it. It also still has sharp corners because of the lack of inertia.</p>
@@ -255,9 +255,9 @@
           </tbody>
         </table>
         <div class="table-numbering figure-numbering ref num" data-fig="components" data-label="Table"><p>Governing components and type of movement they oppose.</p></div>
-        <p>That is why displacement is the y-value in <span class="figure-number" data-fid="no-gov">Figure</span>, velocity is the gradient (rate of change in displacement) and acceleration are bends (how the gradient changes). In calculus the rate of change of a value is a derivative and can be written as:</p>
+        <p>Displacement is the y-value in <span class="figure-number" data-fid="no-gov">Figure</span>, velocity is the gradient (rate of change in displacement) and acceleration are bends (how the gradient changes). In calculus the rate of change of a value is a derivative and can be written as:</p>
         <p>\[v = \frac{dx}{dt}, \quad a = \frac{dv}{dt} = \frac{d^2x}{dt^2}\]</p>
-        <p>The stiffness displacement graph is therefore the derivative of the damping displacement graph and the damping graph the derivative of the inertia graph. When looking from a velocity perspective, the damping velocity graph looks the same as the stiffness. The pattern is shown in <span class="figure-number" data-fid="diff-smd">Figure</span> that shows all nine combinations of components and perspectives. Diagonals stay the same and differentiation is from right to left and top to bottom.</p>
+        <p>The stiffness displacement graph is therefore the derivative of the damping displacement graph and the damping graph the derivative of the inertia graph. When looking from a velocity perspective, the damping velocity graph looks the same as the stiffness displacement graph. The pattern is shown in <span class="figure-number" data-fid="diff-smd">Figure</span> that shows all nine combinations of components and perspectives. Graphs on the diagonal are the same and differentiation is from right to left and top to bottom.</p>
         <div class="art-fig"><div class="charta diff-smd-fig"></div></div>
         <div class="figure-numbering ref num" data-fig="diff-smd" data-label="Figure"><p>The same step force applied to a particle governed only by stiffness, damping or inertia, seen as position, velocity and acceleration. Each row is the derivative of the row above, so moving down a row looks the same as moving one column to the left. Where a graph jumps, its derivative becomes an infinite spike.</p></div>
         <h3 class="num">Component Details</h3>
@@ -344,38 +344,40 @@
           </div>
         </dl>
         <h3 class="num">Energy Relation</h3>
-        <p>Note how stiffness and inertia stores energy while only damping dissipates energy. These properties result in the effect that energy is usually transferred back and forth between stiffness storage and inertia storage. In between such transfers, energy gets dissipated due to damping. An example is used to highlight this point next.</p>
+        <p>Note how stiffness and inertia stores energy while only damping dissipates energy. These properties result in the effect that energy is usually transferred back and forth between stiffness storage and inertia storage. In between such transfers, energy gets dissipated due to damping. An example is used next to highlight this point.</p>
       </section>
       <section>
         <h2 class="num">Motion-Energy Relationship</h2>
-        <p>Consider a ball that is dropped from a height of \(x_0\) and bounced on the ground. It starts with potential energy (P in <span class="figure-number" data-fid="ball-energy">Figure</span>) because of its height. As it picks up speed the potential energy gets converted to kinetic energy (K). The energy transfer is completed right before it hits the ground.</p>
+        <p>Consider a ball that is dropped from a height of \(x_0\) and bounces on the ground. It starts with potential energy (P in <span class="figure-number" data-fid="ball-energy">Figure</span>) because of its height. As it picks up speed the potential energy gets converted to kinetic energy (K). The energy transfer is completed right before it hits the ground.</p>
         <div class="art-fig"><img src="bl.svg" alt="A ball being dropped and bounces. P and K indicate potential and kinetic energy." /></div>
         <div class="figure-numbering ref num" data-fig="ball-energy" data-label="Figure"><p>A ball being dropped and bounces. P and K indicate potential and kinetic energy.</p></div>
-        <p>Energy is briefly converted back into potential energy again when the ball hits the ground and deforms. It now wants to return to its original shape since all the kinetic energy used to squash the ball is depleted. The ball starts to accelerate back up converting the squash potential energy into kinetic energy and then back into potential as the ball comes to a complete stop at its highest rebound position \(x_1\).</p>
-        <p>Additional to the potential-kinetic-potential-kinetic-potential energy transfer, energy gets dissipated while moving through the air and other effects. Kinetic energy right before impact is equal to the starting (\(x_0\)) potential energy (ignoring drag energy loss). The highest (at impact) velocity (\(v_{max}\)) can be calculated as:</p>
+        <p>Energy is briefly converted back into potential energy again when the ball hits the ground and deforms. It wants to return to its original shape since all the kinetic energy used to squash the ball is depleted. The ball starts to accelerate back up converting the squash potential energy into kinetic energy and then back into potential as the ball comes to a complete stop at its highest rebound position \(x_1\).</p>
+        <p>In addition to the potential-kinetic-potential-kinetic-potential energy transfer, energy gets dissipated while moving through the air, vibrates and bumps into things. Kinetic energy right before impact is equal to the starting (\(x_0\)) potential energy (ignoring drag energy loss). The highest (at impact) velocity (\(v_{max}\)) can be calculated as:</p>
         <p>\[KE = \tfrac{1}{2} m v_{max}^2 \approx m g x_0 = PE\]</p>
         <p>\[v_{max} \approx \sqrt{2 g x_0}\]</p>
         <p>A drag force of \(F_d = \tfrac{1}{2} C_d \rho A v^2\) would have worked to slow the ball down all the way from \(x_0\) to the floor (from \(v = 0\) to \(v = v_{max}\)).</p>
-        <p>When the ball hits the floor a new energy conversion branch splits off from the main branch. Steel balls bouncing on steel are 99% elastic, restoring its spherical shape when leaving the floor. Sports balls has a contact time with the floor that is much shorter than the period of the ball’s first natural frequency. This causes it to oscillate between a squished and stretched oval shape while travelling up after impact.</p>
-        <p>A considerable amount of energy goes into this oscillation that dissipates it into sound energy (S) and heat energy, both outside (H) and inside the rubber (h). Even the floor, if flexible relative to the ball’s dynamics, will also absorb energy and vibrate, dissipating it as sound energy. The vibrating phenomena is possible because of stiffness and inertia and will be seen again in <span class="figure-number" data-fid="stiffness-and-inertia">Section</span>.</p>
+        <p>When the ball hits the floor a new energy conversion branch splits off. Steel balls bouncing on steel are 99% elastic, restoring its spherical shape when leaving the floor. Sport balls have a much shorter contact time with the floor than the period of the ball’s first natural frequency. This causes it to oscillate between a squished and stretched oval shape while travelling up after impact.</p>
+        <p>A considerable amount of energy goes into this oscillation that dissipates it into sound energy (S) and heat energy, both outside (H) and inside the rubber (h). Even the floor, if flexible relative to the ball’s dynamics, will also absorb energy and vibrate, dissipating it as sound energy. The vibrating phenomena are possible because of stiffness and inertia and will be seen again in <span class="figure-number" data-fid="fictSM">Section</span>.</p>
       </section>
       <section>
         <h2 class="num">Combined Effect of Governing Interactions</h2>
-        <p>In nature all three elements work together as energy gets transferred between them. But before we go all out and mix everything up again, let's see how two-two work together.</p>
+        <p>In nature all three elements work together as energy gets transferred between them. To build up to full SMD interactions, two components will first be considered at a time.</p>
         <h3 class="num">Stiffness and Damping</h3>
-        <p>Without mass there is no inertia to carry the particle past its mark. The spring decides where the particle wants to come to rest and the damper governs how quickly it gets there. When the force steps up, the position eases smoothly toward its steady offset of \(F/k\); when the force is removed it relaxes back to zero just as smoothly. There is no overshoot and no oscillation — with no kinetic energy store, the motion can only ever approach its target, never pass it (Figure <span class="figure-number" data-fid="fictSDgraph"></span>).</p>
+        <p>Without mass there is no inertia to carry the particle past its mark. The spring decides where the particle wants to come to rest and the damper governs how quickly it gets there. When the force steps up, the position eases smoothly toward its steady offset of \(F/k\); when the force is removed it relaxes back to zero just as smoothly. There is no overshoot and no oscillation — with no kinetic energy store, the motion can only ever approach its target, never pass it (<span class="figure-number" data-fid="fictSDgraph">Figure</span>).</p>
         <div class="art-fig"><div class="charta sd-resp-fig"></div></div>
         <div class="figure-numbering ref num" data-fig="fictSDgraph" data-label="Figure"><p>A step-up-down force applied on an object governed by stiffness and damping.</p></div>
         <h3 class="num">Inertia and Damping</h3>
-        <p>Here there is no spring, so nothing pulls the particle back to where it started. The damper caps how fast it can move and the mass smooths the start and the stop. While the force acts, the particle accelerates and settles into a steady drift; once the force is gone the mass keeps it coasting, but the damper steadily bleeds the velocity away until it glides to a halt — and there it stays, with no restoring force to call it home (Figure <span class="figure-number" data-fid="fictMDgraph"></span>).</p>
+        <p>Here there is no spring, so nothing pulls the particle back to where it started. The damper caps how fast it can move and the mass smooths the start and the stop. While the force acts, the particle accelerates and settles into a steady drift; once the force is gone the mass keeps it coasting, but the damper steadily bleeds the velocity away until it glides to a halt — and there it stays, with no restoring force to call it home (<span class="figure-number" data-fid="fictMDgraph">Figure</span>).</p>
         <div class="art-fig"><div class="charta md-resp-fig"></div></div>
         <div class="figure-numbering ref num" data-fig="fictMDgraph" data-label="Figure"><p>A step-up-down force applied on an object governed by inertia and damping.</p></div>
-        <h3 class="num ref">Stiffness and Inertia</h3>
+        <h3 class="num ref" data-ref="fictSM">Stiffness and Inertia</h3>
         <p>This is where it gets interesting. With this combination the two energy storable and releasable governing interactions, energy can be indefinitely shifted. Just like a pendulum or an idealistic bouncing ball, the spring and mass system will oscillate after perturbation.</p>
         <div class="art-fig"><div class="charta sm-resp-fig"></div></div>
         <div class="figure-numbering ref num" data-fig="fictSMgraph" data-label="Figure"><p>A step-up-down force applied on an object governed by stiffness and inertia.</p></div>
         <h3 class="num">Full System</h3>
-        <p>Add the damper back to the spring and mass of Figure <span class="figure-number" data-fid="fictSMgraph"></span> and we have the complete picture — the single equation that governs very nearly everything that moves: \[m\ddot{x} + c\dot{x} + kx = F\] The stored energy still sloshes between spring and mass, but now the damper drains a little of it with every swing. The particle overshoots its steady offset, rings a few times, and settles (Figure <span class="figure-number" data-fid="fictSMDgraph"></span>). Remove the force and it rings back down to rest. Stiffness, damping and inertia acting together — every trajectory, every vibration and every impact in the physical world is some version of this one balance.</p>
+        <p>Add the damper back to the spring and mass of <span class="figure-number" data-fid="fictSMgraph">Figure</span> and we have the complete picture — the single equation that governs almost everything that moves:</p>
+        <p>\[m\ddot{x} + c\dot{x} + kx = F\]</p>
+        <p>The stored energy still sloshes between spring and mass, but now the damper drains a little of it with every swing. The particle overshoots its steady offset, rings a few times, and settles (<span class="figure-number" data-fid="fictSMDgraph">Figure</span>). Remove the force and it rings back down to rest. Stiffness, damping and inertia acting together — every trajectory, every vibration and every impact in the physical world is some version of this one balance.</p>
         <div class="art-fig"><div class="charta smd-resp-fig"></div></div>
         <div class="figure-numbering ref num" data-fig="fictSMDgraph" data-label="Figure"><p>A step-up-down force applied on an object governed by stiffness, inertia and damping.</p></div>
       </section>
@@ -429,11 +431,11 @@
     <div class="art-meta-bar">
       <div class="art-meta-item">
         <span>published</span>
-        <span class="art-meta-val">2026-06-03</span>
+        <span class="art-meta-val">2026-12-14</span>
       </div>
       <div class="art-meta-item">
         <span>version</span>
-        <span class="art-meta-val">v0.1.0</span>
+        <span class="art-meta-val">v1.0</span>
       </div>
       <div class="art-meta-item art-visits" hidden>
         <span>visits</span>
@@ -446,15 +448,15 @@
 
     <article class="art-body">
       <section>
-        <p>Beauty is often simple ideas that can have complex and widely applicable results. I believe this subject is one such example. A third of this post is intended to be understandable to anyone that is interested. My engineering colleagues may find this annoyingly basic, but, revisiting the basics is not necessarily a bad thing.</p>
+        <p>Beauty is often simple ideas that can have complex and widely applicable results. I believe this subject is one such example. The bulk of this post is intended to be understandable to anyone that is interested. My engineering colleagues may find this annoyingly basic, but, revisiting the basics is not necessarily a bad thing.</p>
         <p>Imagine a fictional particle that has no mass, suspended in the vacuum of space. Such a particle has no inertia (requires no energy to get it moving), no friction or resistance against anything (nothing to prevent it from moving) and is not connected to anything that will pull it back to its original location. If we apply even the tiniest force, it will shoot away infinitely far in an infinitesimal short period of time. There is nothing governing its motion.</p>
         <div class="art-fig"><div class="charta ungoverned-fig"></div></div>
-        <div class="figure-numbering ref num" data-fig="no-gov" data-label="Figure"><p>The same force step applied to a completely ungoverned particle — no stiffness, no damping, no mass. The instant the force is applied the position shoots to infinity and stays there. With no restoring force and no resistance, there is nothing to bring it back.</p></div>
+        <div class="figure-numbering ref num" data-fig="no-gov" data-label="Figure"><p>A step-up-down force applied to a completely ungoverned particle — no stiffness, no damping, no mass. The instant the force is applied, the position shoots to infinity.</p></div>
       </section>
       <section>
         <h2 class="num">Governing Interactions</h2>
         <p><span class="figure-number" data-fid="no-gov">Figure</span> show how the ungoverned particle, not only moved instantly infinitely far (the arrow pointing to infinity), it also instantly moved at an infinite velocity (vertical lines), as well as instantly had an infinite acceleration (the sharp bent) as long as the force acted upon it. Fortunately all matter has mass, making it lazy to change a state of stasis or motion.</p>
-        <p>The mass, or more generally referred to as inertia makes the bends rounder as listed in <span class="figure-number" data-fid="govs">Table</span>. Additionally friction is all around us, dissipating kinetic energy into everything moving objects touches. It limits the speed that can be reached, reducing the gradient. But forces that strive to reduce displacement will be the starting consideration.</p>
+        <p>The mass, or more generally referred to as inertia, makes the bends rounder as listed in <span class="figure-number" data-fid="govs">Table</span>. Additionally friction is all around us, dissipating kinetic energy into everything moving objects touches. It limits the speed that can be reached, reducing the gradient. But forces that strive to reduce displacement will be the starting consideration.</p>
         <table class="gov-table">
           <thead>
             <tr>
@@ -466,7 +468,7 @@
           <tbody>
             <tr>
               <td>Displacement</td>
-              <td>Connection between bodies</td>
+              <td>Connections between bodies</td>
               <td>Limited displacement</td>
             </tr>
             <tr>
@@ -495,8 +497,8 @@
         <div class="art-fig"><div class="charta force-resp-fig"></div></div>
         <div class="figure-numbering ref num" data-fig="fictSgraph" data-label="Figure"><p>A step-up-down force applied on an object only governed by stiffness. The position responds instantaneously and proportionally, mirroring the form of the force exactly.</p></div>
         <p><span class="figure-number" data-fid="fictSgraph">Figure</span> shows how applying a force to the particle now will displace it proportional to the force. It instantaneously moves to the equilibrium distance between the acting force and the constraining spring force. The position is now governed but it still reaches infinite speeds and acceleration. The graph still has both the vertical gradient and sharp bents.</p>
-        <h3 class="num">Velocity Constrains</h3>
-        <p>The second law of thermodynamics says that entropy always increases. If entropy is defined as the spread of energy one can see how any moving object spreads its kinetic energy to the surroundings. Everything that moves bumps into air molecules or scraps along surfaces. Even rolling ball bearings compress the crystal lattice in their races, absorbing some of the briefly stored potential energy and converting it into heat.</p>
+        <h3 class="num">Velocity Constraints</h3>
+        <p>The second law of thermodynamics states that entropy always increases. If entropy is defined as the spread of energy one can see how any moving object spreads its kinetic energy to its surroundings. Everything that moves, bumps into air molecules or scraps along surfaces. Even rolling ball bearings compress the crystal lattice in their races, absorbing some of the briefly stored potential energy and converting it into heat.</p>
         <p>The resistance to motion (or velocity) becomes intuitively more as speed increases. This is called damping, but there are also different types of velocity constraints. Air resistance is a resisting force proportional to velocity squared. Friction force between two surfaces is usually modeled as a constant resisting force. However, for low Reynolds numbers like viscous oil flowing laminarly through an orifice in a damper, the damping resistance force is linearly proportional to velocity.</p>
         <p>\[F = cv\]</p>
         <p>With only damping applied to the <span class="figure-number" data-fid="no-gov">Figure</span> particle, its velocity is limited. Displacement wise, it can still move infinitely far (exhibit rigid body motion) but gets stopped by damping when no force is applied to it. It also still has sharp corners because of the lack of inertia.</p>
@@ -536,9 +538,9 @@
           </tbody>
         </table>
         <div class="table-numbering figure-numbering ref num" data-fig="components" data-label="Table"><p>Governing components and type of movement they oppose.</p></div>
-        <p>That is why displacement is the y-value in <span class="figure-number" data-fid="no-gov">Figure</span>, velocity is the gradient (rate of change in displacement) and acceleration are bends (how the gradient changes). In calculus the rate of change of a value is a derivative and can be written as:</p>
+        <p>Displacement is the y-value in <span class="figure-number" data-fid="no-gov">Figure</span>, velocity is the gradient (rate of change in displacement) and acceleration are bends (how the gradient changes). In calculus the rate of change of a value is a derivative and can be written as:</p>
         <p>\[v = \frac{dx}{dt}, \quad a = \frac{dv}{dt} = \frac{d^2x}{dt^2}\]</p>
-        <p>The stiffness displacement graph is therefore the derivative of the damping displacement graph and the damping graph the derivative of the inertia graph. When looking from a velocity perspective, the damping velocity graph looks the same as the stiffness. The pattern is shown in <span class="figure-number" data-fid="diff-smd">Figure</span> that shows all nine combinations of components and perspectives. Diagonals stay the same and differentiation is from right to left and top to bottom.</p>
+        <p>The stiffness displacement graph is therefore the derivative of the damping displacement graph and the damping graph the derivative of the inertia graph. When looking from a velocity perspective, the damping velocity graph looks the same as the stiffness displacement graph. The pattern is shown in <span class="figure-number" data-fid="diff-smd">Figure</span> that shows all nine combinations of components and perspectives. Graphs on the diagonal are the same and differentiation is from right to left and top to bottom.</p>
         <div class="art-fig"><div class="charta diff-smd-fig"></div></div>
         <div class="figure-numbering ref num" data-fig="diff-smd" data-label="Figure"><p>The same step force applied to a particle governed only by stiffness, damping or inertia, seen as position, velocity and acceleration. Each row is the derivative of the row above, so moving down a row looks the same as moving one column to the left. Where a graph jumps, its derivative becomes an infinite spike.</p></div>
         <h3 class="num">Component Details</h3>
@@ -625,38 +627,40 @@
           </div>
         </dl>
         <h3 class="num">Energy Relation</h3>
-        <p>Note how stiffness and inertia stores energy while only damping dissipates energy. These properties result in the effect that energy is usually transferred back and forth between stiffness storage and inertia storage. In between such transfers, energy gets dissipated due to damping. An example is used to highlight this point next.</p>
+        <p>Note how stiffness and inertia stores energy while only damping dissipates energy. These properties result in the effect that energy is usually transferred back and forth between stiffness storage and inertia storage. In between such transfers, energy gets dissipated due to damping. An example is used next to highlight this point.</p>
       </section>
       <section>
         <h2 class="num">Motion-Energy Relationship</h2>
-        <p>Consider a ball that is dropped from a height of \(x_0\) and bounced on the ground. It starts with potential energy (P in <span class="figure-number" data-fid="ball-energy">Figure</span>) because of its height. As it picks up speed the potential energy gets converted to kinetic energy (K). The energy transfer is completed right before it hits the ground.</p>
+        <p>Consider a ball that is dropped from a height of \(x_0\) and bounces on the ground. It starts with potential energy (P in <span class="figure-number" data-fid="ball-energy">Figure</span>) because of its height. As it picks up speed the potential energy gets converted to kinetic energy (K). The energy transfer is completed right before it hits the ground.</p>
         <div class="art-fig"><img src="bl.svg" alt="A ball being dropped and bounces. P and K indicate potential and kinetic energy." /></div>
         <div class="figure-numbering ref num" data-fig="ball-energy" data-label="Figure"><p>A ball being dropped and bounces. P and K indicate potential and kinetic energy.</p></div>
-        <p>Energy is briefly converted back into potential energy again when the ball hits the ground and deforms. It now wants to return to its original shape since all the kinetic energy used to squash the ball is depleted. The ball starts to accelerate back up converting the squash potential energy into kinetic energy and then back into potential as the ball comes to a complete stop at its highest rebound position \(x_1\).</p>
-        <p>Additional to the potential-kinetic-potential-kinetic-potential energy transfer, energy gets dissipated while moving through the air and other effects. Kinetic energy right before impact is equal to the starting (\(x_0\)) potential energy (ignoring drag energy loss). The highest (at impact) velocity (\(v_{max}\)) can be calculated as:</p>
+        <p>Energy is briefly converted back into potential energy again when the ball hits the ground and deforms. It wants to return to its original shape since all the kinetic energy used to squash the ball is depleted. The ball starts to accelerate back up converting the squash potential energy into kinetic energy and then back into potential as the ball comes to a complete stop at its highest rebound position \(x_1\).</p>
+        <p>In addition to the potential-kinetic-potential-kinetic-potential energy transfer, energy gets dissipated while moving through the air, vibrates and bumps into things. Kinetic energy right before impact is equal to the starting (\(x_0\)) potential energy (ignoring drag energy loss). The highest (at impact) velocity (\(v_{max}\)) can be calculated as:</p>
         <p>\[KE = \tfrac{1}{2} m v_{max}^2 \approx m g x_0 = PE\]</p>
         <p>\[v_{max} \approx \sqrt{2 g x_0}\]</p>
         <p>A drag force of \(F_d = \tfrac{1}{2} C_d \rho A v^2\) would have worked to slow the ball down all the way from \(x_0\) to the floor (from \(v = 0\) to \(v = v_{max}\)).</p>
-        <p>When the ball hits the floor a new energy conversion branch splits off from the main branch. Steel balls bouncing on steel are 99% elastic, restoring its spherical shape when leaving the floor. Sports balls has a contact time with the floor that is much shorter than the period of the ball’s first natural frequency. This causes it to oscillate between a squished and stretched oval shape while travelling up after impact.</p>
-        <p>A considerable amount of energy goes into this oscillation that dissipates it into sound energy (S) and heat energy, both outside (H) and inside the rubber (h). Even the floor, if flexible relative to the ball’s dynamics, will also absorb energy and vibrate, dissipating it as sound energy. The vibrating phenomena is possible because of stiffness and inertia and will be seen again in <span class="figure-number" data-fid="stiffness-and-inertia">Section</span>.</p>
+        <p>When the ball hits the floor a new energy conversion branch splits off. Steel balls bouncing on steel are 99% elastic, restoring its spherical shape when leaving the floor. Sport balls have a much shorter contact time with the floor than the period of the ball’s first natural frequency. This causes it to oscillate between a squished and stretched oval shape while travelling up after impact.</p>
+        <p>A considerable amount of energy goes into this oscillation that dissipates it into sound energy (S) and heat energy, both outside (H) and inside the rubber (h). Even the floor, if flexible relative to the ball’s dynamics, will also absorb energy and vibrate, dissipating it as sound energy. The vibrating phenomena are possible because of stiffness and inertia and will be seen again in <span class="figure-number" data-fid="fictSM">Section</span>.</p>
       </section>
       <section>
         <h2 class="num">Combined Effect of Governing Interactions</h2>
-        <p>In nature all three elements work together as energy gets transferred between them. But before we go all out and mix everything up again, let's see how two-two work together.</p>
+        <p>In nature all three elements work together as energy gets transferred between them. To build up to full SMD interactions, two components will first be considered at a time.</p>
         <h3 class="num">Stiffness and Damping</h3>
-        <p>Without mass there is no inertia to carry the particle past its mark. The spring decides where the particle wants to come to rest and the damper governs how quickly it gets there. When the force steps up, the position eases smoothly toward its steady offset of \(F/k\); when the force is removed it relaxes back to zero just as smoothly. There is no overshoot and no oscillation — with no kinetic energy store, the motion can only ever approach its target, never pass it (Figure <span class="figure-number" data-fid="fictSDgraph"></span>).</p>
+        <p>Without mass there is no inertia to carry the particle past its mark. The spring decides where the particle wants to come to rest and the damper governs how quickly it gets there. When the force steps up, the position eases smoothly toward its steady offset of \(F/k\); when the force is removed it relaxes back to zero just as smoothly. There is no overshoot and no oscillation — with no kinetic energy store, the motion can only ever approach its target, never pass it (<span class="figure-number" data-fid="fictSDgraph">Figure</span>).</p>
         <div class="art-fig"><div class="charta sd-resp-fig"></div></div>
         <div class="figure-numbering ref num" data-fig="fictSDgraph" data-label="Figure"><p>A step-up-down force applied on an object governed by stiffness and damping.</p></div>
         <h3 class="num">Inertia and Damping</h3>
-        <p>Here there is no spring, so nothing pulls the particle back to where it started. The damper caps how fast it can move and the mass smooths the start and the stop. While the force acts, the particle accelerates and settles into a steady drift; once the force is gone the mass keeps it coasting, but the damper steadily bleeds the velocity away until it glides to a halt — and there it stays, with no restoring force to call it home (Figure <span class="figure-number" data-fid="fictMDgraph"></span>).</p>
+        <p>Here there is no spring, so nothing pulls the particle back to where it started. The damper caps how fast it can move and the mass smooths the start and the stop. While the force acts, the particle accelerates and settles into a steady drift; once the force is gone the mass keeps it coasting, but the damper steadily bleeds the velocity away until it glides to a halt — and there it stays, with no restoring force to call it home (<span class="figure-number" data-fid="fictMDgraph">Figure</span>).</p>
         <div class="art-fig"><div class="charta md-resp-fig"></div></div>
         <div class="figure-numbering ref num" data-fig="fictMDgraph" data-label="Figure"><p>A step-up-down force applied on an object governed by inertia and damping.</p></div>
-        <h3 class="num ref">Stiffness and Inertia</h3>
+        <h3 class="num ref" data-ref="fictSM">Stiffness and Inertia</h3>
         <p>This is where it gets interesting. With this combination the two energy storable and releasable governing interactions, energy can be indefinitely shifted. Just like a pendulum or an idealistic bouncing ball, the spring and mass system will oscillate after perturbation.</p>
         <div class="art-fig"><div class="charta sm-resp-fig"></div></div>
         <div class="figure-numbering ref num" data-fig="fictSMgraph" data-label="Figure"><p>A step-up-down force applied on an object governed by stiffness and inertia.</p></div>
         <h3 class="num">Full System</h3>
-        <p>Add the damper back to the spring and mass of Figure <span class="figure-number" data-fid="fictSMgraph"></span> and we have the complete picture — the single equation that governs very nearly everything that moves: \[m\ddot{x} + c\dot{x} + kx = F\] The stored energy still sloshes between spring and mass, but now the damper drains a little of it with every swing. The particle overshoots its steady offset, rings a few times, and settles (Figure <span class="figure-number" data-fid="fictSMDgraph"></span>). Remove the force and it rings back down to rest. Stiffness, damping and inertia acting together — every trajectory, every vibration and every impact in the physical world is some version of this one balance.</p>
+        <p>Add the damper back to the spring and mass of <span class="figure-number" data-fid="fictSMgraph">Figure</span> and we have the complete picture — the single equation that governs almost everything that moves:</p>
+        <p>\[m\ddot{x} + c\dot{x} + kx = F\]</p>
+        <p>The stored energy still sloshes between spring and mass, but now the damper drains a little of it with every swing. The particle overshoots its steady offset, rings a few times, and settles (<span class="figure-number" data-fid="fictSMDgraph">Figure</span>). Remove the force and it rings back down to rest. Stiffness, damping and inertia acting together — every trajectory, every vibration and every impact in the physical world is some version of this one balance.</p>
         <div class="art-fig"><div class="charta smd-resp-fig"></div></div>
         <div class="figure-numbering ref num" data-fig="fictSMDgraph" data-label="Figure"><p>A step-up-down force applied on an object governed by stiffness, inertia and damping.</p></div>
       </section>

@@ -89,7 +89,7 @@
     .figure-numbering p { font-family: var(--mono); font-size: var(--ts13); color: var(--ink-faint); margin: 0; max-width: 60ch; text-align: center; }
 
     /* ── Primality span ───────────────────────────────────────────── */
-    .primality, .coprimality { font-family: var(--mono); font-size: var(--ts13); margin-left: var(--ms-1); }
+    .primality, .coprimality, .rootness { font-family: var(--mono); font-size: var(--ts13); margin-left: var(--ms-1); }
 
     /* ── RSA auth image ───────────────────────────────────────────── */
     .art-rsa-img { display: block; margin: var(--ms3) 0; width: 100%; height: auto; border: 1px solid var(--rule); padding: var(--ms1); box-sizing: border-box; }
@@ -207,7 +207,7 @@
         <p>Consider a secret key \(a\) and its public representation \(A\) that is owned by Alice. \(A\) can be obtained with \[A = f(g,a,n) = g^a \bmod{n}\]</p>
         <p>
           where \(n\) is a large prime number and \(g\) is a fixed base.
-          At this stage it's only important to understand that there is a function \(f\) that encrypts a secret. The form of \(f\) will be discussed in <span class="figure-number" data-fid="modular-exponentiation">section</span>.
+          At this stage it's only important to understand that there is a function \(f\) that encrypts a secret. The form of \(f\) will be discussed in <span class="figure-number" data-fid="mod-exp">section</span>.
         </p>
         <p>
           Alice sends \(A\) to Bob that computes \(z\) with his secret key \(b\).
@@ -235,8 +235,8 @@
         <p>Note that the same private key (\(z\)) was established without exposing secret keys \(a\) or \(b\) and no one can compute \(z\) with only \(g\), \(n\), \(A\) and \(B\).</p>
       </section>
       <section>
-        <h2 class="num ref">Modular Exponentiation</h2>
-        <p>Function \(f\) introduced in <span class="figure-number" data-fid="key-exchange">section</span> is a modular exponentiation function. It has the form \[f(g,e,n) = g^h \bmod{n}\] where \(g\) is called the base, \(h\) the exponent and \(n\) the modulus. This is a workhorse in cryptography that gets unpacked in this section.</p>
+        <h2 class="num ref" data-ref="mod-exp">Modular Exponentiation</h2>
+        <p>Function \(f\) introduced in <span class="figure-number" data-fid="key-exchange">section</span> is a modular exponentiation function. It has the form \[f(g,h,n) = g^h \bmod{n}\] where \(g\) is called the base, \(h\) the exponent and \(n\) the modulus. This is a workhorse in cryptography that gets unpacked in this section.</p>
         <h3 class="num">Motivation</h3>
         <p>In order to encrypt data, a mapping function is required that maps secret inputs to encrypted outputs. It must be easy to compute, hard to invert, have useful algebraic structure and be mathematically provable. A map can be mathematically expressed as \[x \mapsto f(x)\] but is simply one group of elements connected (mapped) to another group of elements. <span class="figure-number" data-fid="mappings">Figure</span> shows various mapping ranging from weak to strong.</p>
         <div class="interactions">
@@ -327,9 +327,9 @@
           It also allows modular exponentiation to be backed up by rich mathematical theory like \(\mathbb{Z}^*_c\) in group theory that provides proofs for the behaviour of the function \(f\).
         </p>
         <p>Addressing the ease of computing \(f\), highly efficient methods exist even for large exponents. The Right-to-Left Binary Method, for example, can compute \(f(g,x,n)\) in \(\Theta(\log x)\) without actually calculating \(g^x\). Therefore, despite the existence of other one-way functions like elliptic curves, lattices, hash functions, isogenies, modular exponentiation is a preferred method for most cryptography.</p>
-        <div class="insight block ref num" data-label="Insight">
+        <div class="insight block ref num" data-label="Insight" data-ref="mod-exp-insight">
           <h4></h4>
-          <p>Modular Exponentiation use prime or semiprime modulo \(n\) in \[f(g,e,n) = g^h \bmod{n}\] and is an elegant cryptographic machine that provides easy forward computation, hard to reverse bijection mapping with rich mathematical theory backing it up.</p>
+          <p>Modular Exponentiation use prime or semiprime modulo \(n\) in \[f(g,h,n) = g^h \bmod{n}\] and is an elegant cryptographic machine that provides easy forward computation, hard to reverse bijection mapping with rich mathematical theory backing it up.</p>
         </div>
         <h3 class="num">Application</h3>
         <p>The perfect mapping of <span class="figure-number" data-fid="mappings">figure</span>d is on the cards but there are still criteria to be addressed. The fixed values in modular exponentiation must be chosen correctly to avoid partial mappings like the one shown in <span class="figure-number" data-fid="mappings">figure</span>c.</p>
@@ -346,9 +346,9 @@
           </li>
           <li>the fixed values (\(h\) or \(g\)) must adhere to the necessary criteria to avoid causing small mapping cycles that repeat, making it easier to brute-force</li>
         </ul>
-        <p>The last point is important. Lagrange’s theorem (group theory) states “the order of any element always divides the order of the group”. This is seen in action with, for example, \(4^x \bmod{17}\) that results in a repeating sequence \(\{4,16,13,1\}\). The 4 is not a generator of the group that is explained in <span class="figure-number" data-fid="exponent-as-input">section</span>. The length of the sequence (4) divides the order of the group (\(n-1 = 16\)). The unpredictable behaviour is four times weaker.</p>
-        <h3 class="num ref">Base as Input</h3>
-        <p>This method is used in RSA encryption that is further discussed in <span class="figure-number" data-fid="inventing-rsa">section</span>. The exponent is kept fixed and the base is the value that gets encrypted. \[f(x,e,n) = x^h \bmod{n}\]</p>
+        <p>The last point is important. Lagrange’s theorem (group theory) states “the order of any element always divides the order of the group”. This is seen in action with, for example, \(4^x \bmod{17}\) that results in a repeating sequence \(\{4,16,13,1\}\). The 4 is not a generator of the group that is explained in <span class="figure-number" data-fid="me-exp">section</span>. The length of the sequence (4) divides the order of the group (\(n-1 = 16\)). The unpredictable behaviour is four times weaker.</p>
+        <h3 class="num ref" data-ref="me-base">Base as Input</h3>
+        <p>This method is used in RSA encryption that is further discussed in <span class="figure-number" data-fid="rsa">section</span>. The exponent is kept fixed and the base is the value that gets encrypted. \[f(x,h,n) = x^h \bmod{n}\]</p>
         <p>The criteria is simple. \(n\) must be prime and \(h\) a coprime with \(n-1\). Change the values of \(h\) and \(n\) below and see how the mapping cycles through the numbers in <span class="figure-number" data-fid="base-mod-clock">figure</span>.</p>
         <div class="interactions">
           <p>\(n\):
@@ -363,7 +363,7 @@
           </p>
           <p>\(h\):
             <span class="number-input-wrapper">
-              <input id="alm-in-mb-e" value="3" type="number" />
+              <input id="alm-in-mb-e" value="5" type="number" />
               <span class="number-controls">
                 <button type="button" class="num-up">▲</button>
                 <button type="button" class="num-down">▼</button>
@@ -376,9 +376,10 @@
           <svg id="alm-mb-clock-svg" class="art-clock-svg" viewBox="0 0 400 400" width="400" height="400"></svg>
           <div class="figure-numbering ref num" data-fig="base-mod-clock" data-label="Figure"><p>Modular clock diagram.</p></div>
         </div>
-        <h3 class="num ref">Exponent as Input</h3>
+        <h3 class="num ref" data-ref="me-exp">Exponent as Input</h3>
         <p>This method is used for Diffie-Hellman and uses the Discrete Logarithm Problem \[X = g^x \bmod{n}\]</p>
-        <p>The criteria here is that \(n\) must be prime (or semiprime for RSA, <span class="figure-number" data-fid="inventing-rsa">section</span>) and \(g\) must be a generator of the group \(\{1,2,...,n-1\}\) (a primitive root modulo \(n\)). A utilization ratio, \(\gamma\), can be expressed as the number of elements utilized, \(|\zeta|\), divided by the total number of elements in the group, \(n-1\). Thus, when \(n=15\) and \(g=2\), \(\zeta = \{2,4,8,1\}\) and the utilization ratio, \[\gamma = \frac{|\zeta|}{n-1}=\frac{4}{14}\] is approximately 0.286. With \(n=19\) and \(g=2\) it cycles through all the numbers.</p>
+        <p>The criteria here is that \(n\) must be prime (or semiprime for RSA, <span class="figure-number" data-fid="rsa">section</span>) and \(g\) must be a generator of the group \(\{1,2,...,n-1\}\). A generator is a primitive root modulo \(n\) and can be confirmed by finding all the prime factors, \(P_1, P_2, \ldots\), of \(n-1\) and computing \(g^{(n-1)/P_i} \bmod{n}\). If any result is 1, \(g\) is not a root.</p>
+        <p>A utilization ratio, \(\gamma\), can be expressed as the number of elements utilized, \(|\zeta|\), divided by the total number of elements in the group, \(n-1\). Thus, when \(n=15\) and \(g=2\), \(\zeta = \{2,4,8,1\}\) and the utilization ratio, \[\gamma = \frac{|\zeta|}{n-1}=\frac{4}{14}\] is approximately 0.286. With \(n=19\) and \(g=2\) it cycles through all the numbers.</p>
         <p><span class="figure-number" data-fid="mod-clock">Figure</span> shows how many numbers are utilised with a clock diagram, depending on the \(n\) and \(g\) values selected in the input boxes.</p>
         <div class="interactions">
           <p>\(n\):
@@ -399,6 +400,7 @@
                 <button type="button" class="num-down">▼</button>
               </span>
             </span>
+            <span class="rootness"></span>
           </p>
           <p class="mod-seq">\(\zeta\) sequence:</p>
           <div id="alm-out-sequence" class="mod-seq-box"></div>
@@ -408,7 +410,7 @@
         <div class="interactions">
           <div id="alm-gammanplot" class="charta framed"></div>
           <div id="alm-tooltip" class="gamman tooltip"></div>
-          <div class="figure-numbering ref num" data-fig="gamma-n-plot" data-label="Figure"><p>Plot of \(\gamma\) against \(n\) with prime \(n\) values highlighted with green lines.</p></div>
+          <div class="figure-numbering ref num" data-fig="gamma-n-plot" data-label="Figure"><p>Plot of \(\gamma\) against \(n\) with prime \(n\) values highlighted with green lines. The legend shows different generators for \(g=2\) to \(7\).</p></div>
         </div>
         <p><span class="figure-number" data-fid="gamma-n-plot">Figure</span> shows a graph of \(\gamma\) over a range of \(n\) values. Even numbers of \(n\) are omitted and prime \(n\) numbers are highlighted with green vertical lines. Click on the points to set \(n\) and \(g\) above and see how each pattern look in <span class="figure-number" data-fid="mod-clock">figure</span>.</p>
         <p>The expectation is that \(\gamma=1\) at every prime but the matching generator \(g\) must also be selected. Switching between the \(g\) values on <span class="figure-number" data-fid="gamma-n-plot">figure</span> reveals the generators for each group of modulus \(n\). There is a procedure for finding a generator for a group but DH typically uses predefined n-g combinations.</p>
@@ -428,7 +430,7 @@
             7/7 &= 1 && \text{(found all factors)} \\
           \end{align}\]
         </p>
-        <p>The list of factors are \[2*2*2*2*3*3*5*7=5040\] That's interesting because 5040 was actually constructed from factors \[2*3*4*5*6*7=5040\] However, 4 and 6 have factors of their own, thus
+        <p>The list of factors are \[2*2*2*2*3*3*5*7=5040\] That's interesting because 5040 was actually constructed from factors \[2*3*4*5*6*7=5040\] However, 4 and 6 have factors of their own.
           \[\begin{align}
             5040&=2*3*4*5*6*7 \\
             &=2*3*(2*2)*5*(2*3)*7 \\
@@ -445,13 +447,13 @@
         </div>
       </section>
       <section>
-        <h2 class="num ref">Inventing RSA</h2>
+        <h2 class="num ref" data-ref="rsa">Inventing RSA</h2>
         <p>With asymmetric cryptography each person has a public key (\(S\), \(R\)) and a private key (\(s\), \(r\)). Anyone can see the public keys but only the owners ever know their own private keys. The sender can encrypt a message with the recipient's public key \(R\) and only the recipient can decrypt the message with the matching private key \(r\). Encryption is established without exchanging any secret keys.</p>
         <div class="interactions inlim">
           <img src="rsa.svg" alt="The RSA workflow." class="art-rsa-img" />
           <div class="figure-numbering ref num" data-fig="rsa-workflow" data-label="Figure"><p>The RSA workflow.</p></div>
         </div>
-        <p>The modular exponentiation method in <span class="figure-number" data-fid="base-as-input">section</span> can be used to encrypt messages. The message \(m\) is used for the base and raised to the power of an encryption key \(e\). The encrypted message \(M\) can be calculated with \[M = m^e \bmod{n}\]</p>
+        <p>The modular exponentiation method in <span class="figure-number" data-fid="me-base">section</span> can be used to encrypt messages. The message \(m\) is used for the base and raised to the power of an encryption key \(e\). The encrypted message \(M\) can be calculated with \[M = m^e \bmod{n}\]</p>
         <p>
           Equation 1 presents the power combination mechanism that is convenient for decryption of \(M\) by applying a decryption key as another power to get back to \(m\).
           \[\begin{align}
@@ -465,13 +467,13 @@
         <p>The idea is intuitive but finding \(e\) and \(d\) to be able to accomplish encryption and decryption requires a turn in mathematics history.</p>
         <h3 class="num">Mathematical Insights</h3>
         <p>Rivest, Shamir and Adleman published RSA in 1977 in which they derived \(e\) and \(d\) to encrypt and decrypt messages. The RSA authors build on math discovered three centuries earlier. The initial version of Euler's theorem was first published in 1736 as a proof of Fermat's little theorem (published without proof in 1640).</p>
-        <p>An interesting phenomenon can be observed in <span class="figure-number" data-fid="base-as-input">section</span> when \(n\) is prime. Fermat saw that, for \(x \leq n\), \[x = x^n \bmod{n}\] The implications of this discovery can not be overstated since it's also equal to a normal modular operation. A revealing observation here is that there are thus repeating exponents simply equalling \(x\). \[x \equiv x^n \equiv x^{k(n-1)+1} \pmod{n}\] The reader can test this in <span class="figure-number" data-fid="base-as-input">section</span> by taking \(n=11\) and changing \(h\) from 1, to 11, to 21, to 31, and so on. The result is the same for all values of \(k\). The period length, \(n-1\), is a very significant number. It is called Euler's Totient (discovered in 1763) and is denoted \(\varphi(n)\). Dividing by \(x\) results in a form that Euler later proved. It maps all values for \(x\) to 1. \[x/x \equiv x^n/x \equiv x^{n-1} \equiv 1 \pmod{n}\]</p>
+        <p>An interesting phenomenon can be observed in <span class="figure-number" data-fid="me-base">section</span> when \(n\) is prime. Fermat saw that, for \(x \leq n\), \[x = x^n \bmod{n}\] The implications of this discovery can not be overstated since it's also equal to a normal modular operation. A revealing observation is that there are thus repeating exponents simply equalling \(x\). \[x \equiv x^n \equiv x^{k(n-1)+1} \pmod{n}\] The reader can test this in <span class="figure-number" data-fid="me-base">section</span> by taking \(n=11\) and changing \(h\) from 1, to 11, to 21, to 31, and so on. The result is the same for all values of \(k\). The period length, \(n-1\), is a significant number. It is called Euler's Totient (discovered in 1763) and is denoted \(\varphi(n)\). Dividing by \(x\) results in the form that Euler later proved. It maps all values for \(x\) to 1. \[x/x \equiv x^n/x \equiv x^{n-1} \equiv 1 \pmod{n}\]</p>
         <p>Euler's theorem \[m^{\varphi(n)} \equiv 1 \pmod{n}\] shows that there is a power one can raise a base to that results in a remainder of 1 when \(n\) is prime. The exponents \(e\) and \(d\) are calculated with \(\varphi(n)\). First, \(1 \pmod{n}\) is isolated in equation 2. \[m^{ed-1} \equiv 1 \pmod{n} \tag{eq 3}\]</p>
         <p>Secondly, Euler's theorem is modified to handle any multiple of \(\varphi(n)\). \[(m^{\varphi(n)})^k \equiv 1^k \equiv 1 \pmod{n} \tag{eq 4}\]</p>
         <p>Equations 3 and 4 are combined. \[m^{\varphi(n)k} \equiv m^{ed-1} \equiv 1 \pmod{n}\]</p>
         <p>The exponents \(e\) and \(d\) can then be calculated with \[ed-1 = \varphi(n)k \iff ed = \varphi(n)k+1\]</p>
         <p>that can be transformed into modulo form. \[ed \equiv 1 \pmod{\varphi(n)}\]</p>
-        <div class="insight block ref num" data-label="Insight">
+        <div class="insight block ref num" data-label="Insight" data-ref="me-exp-insight">
           <h4></h4>
           <p>The values in modular exponentiation are governed by mod \(n\). The exponents live in a mod \(\varphi(n)\) world. The \(d\) exponent forwards a message encrypted with \(e\) to produce the original message again.</p>
         </div>
@@ -479,7 +481,7 @@
         <p>The original-encryption-decryption workflow can be expressed function wise as \[m \mapsto f(m,e,n) \mapsto f(f(m,e,n),d,n)\] If the message is \(m\), \(e=3\) and \(n=11\), then \(d=7\) \[f(m,3,11) = m^3 \bmod{11}\] and \[\begin{align} f(f(m,3,11),7,11) &= (m^3 \bmod{11})^7 \bmod{11} \\ &= m^{3*7} \bmod{11} \\ &= m \end{align}\]</p>
         <p>For all possible values of \(m\) \[\begin{Bmatrix} 1 \\ 2 \\ 3 \\ 4 \\ 5 \\ 6 \\ 7 \\ 8 \\ 9 \\ 10 \end{Bmatrix} \mapsto \begin{Bmatrix} 1 \\ 8 \\ 5 \\ 9 \\ 4 \\ 7 \\ 2 \\ 6 \\ 3 \\ 10 \end{Bmatrix} \mapsto \begin{Bmatrix} 1 \\ 2 \\ 3 \\ 4 \\ 5 \\ 6 \\ 7 \\ 8 \\ 9 \\ 10 \end{Bmatrix}\]</p>
         <p>A secret value of \(m=2\) maps to an encrypted value of \(M=8\). Decryption applies the inverse mapping of 8 to 2 again. \[2 \mapsto 8 \mapsto 2\]</p>
-        <p>Test it in <span class="figure-number" data-fid="base-as-input">section</span> by setting \(n=11\), \(h=3\) and noting the 2nd number in the \(\zeta\) sequence, it should be 8. Then change to \(h=7\) and note the 8th number, it should be 2.</p>
+        <p>Test it in <span class="figure-number" data-fid="me-base">section</span> by setting \(n=11\), \(h=3\) and noting the 2nd number in the \(\zeta\) sequence, it should be 8. Then change to \(h=7\) and note the 8th number, it should be 2.</p>
         <h3 class="num">Decoupling Modulo and Totient</h3>
         <p>The reader might have noticed that \(e\) and \(d\) are obtained from the \(\varphi(n)\). However, \(n\) is a public number and, thus, anyone will be able to determine \(d\) and decrypt \(M\). Another strategy will be followed to obtain an \(n\) and \(\varphi(n)\). It starts by generating two large prime numbers, \(p\) and \(q\), and calculating the product. \[n = p q\]</p>
         <p>\(n\) is a new semiprime number that can be publicly shared while \(p\) and \(q\) remain secret because of the irreversibility pointed out by <span class="figure-number" data-fid="prime-factors">Insight</span>. Thus, \(p\) and \(q\) can still be used to calculate Euler's Totient: \[\varphi(n) = (p-1)(q-1)\]</p>
@@ -557,7 +559,7 @@
         <h2 class="num">Conclusion</h2>
         <p>Prime numbers get far less attention than they should be since they are the atoms of the numbers we use everyday. This article shows how prime numbers are used to secure DH key exchange and RSA. Modular exponentiation is a simple powerful tool that addresses various cryptographic needs.</p>
         <p>People often fall ignorant of the role of mathematics. Euler and Fermat probably did not realise how important their theories would become centuries later. Mathematics is a deep, slow form of knowledge that should not be discarded if its value cannot immediately be realised.</p>
-        <p>The beauty and genius with which the key-exchange, encryption and authentication problems were solved is astonishing. But as always, it was made possible by many discoveries and innovations that came before it. Big or small, don't stop exploring and don't despise small contributions.</p>
+        <p>The beauty and genius with which the key-exchange, encryption and authentication problems were solved is astonishing. But as always, it was made possible by many discoveries and innovations that came before it. Big or small, don't despise mathematical contributions.</p>
       </section>
     </article>
 
@@ -650,7 +652,7 @@
         <p>Consider a secret key \(a\) and its public representation \(A\) that is owned by Alice. \(A\) can be obtained with \[A = f(g,a,n) = g^a \bmod{n}\]</p>
         <p>
           where \(n\) is a large prime number and \(g\) is a fixed base.
-          At this stage it's only important to understand that there is a function \(f\) that encrypts a secret. The form of \(f\) will be discussed in <span class="figure-number" data-fid="modular-exponentiation">section</span>.
+          At this stage it's only important to understand that there is a function \(f\) that encrypts a secret. The form of \(f\) will be discussed in <span class="figure-number" data-fid="mod-exp">section</span>.
         </p>
         <p>
           Alice sends \(A\) to Bob that computes \(z\) with his secret key \(b\).
@@ -678,8 +680,8 @@
         <p>Note that the same private key (\(z\)) was established without exposing secret keys \(a\) or \(b\) and no one can compute \(z\) with only \(g\), \(n\), \(A\) and \(B\).</p>
       </section>
       <section>
-        <h2 class="num ref">Modular Exponentiation</h2>
-        <p>Function \(f\) introduced in <span class="figure-number" data-fid="key-exchange">section</span> is a modular exponentiation function. It has the form \[f(g,e,n) = g^h \bmod{n}\] where \(g\) is called the base, \(h\) the exponent and \(n\) the modulus. This is a workhorse in cryptography that gets unpacked in this section.</p>
+        <h2 class="num ref" data-ref="mod-exp">Modular Exponentiation</h2>
+        <p>Function \(f\) introduced in <span class="figure-number" data-fid="key-exchange">section</span> is a modular exponentiation function. It has the form \[f(g,h,n) = g^h \bmod{n}\] where \(g\) is called the base, \(h\) the exponent and \(n\) the modulus. This is a workhorse in cryptography that gets unpacked in this section.</p>
         <h3 class="num">Motivation</h3>
         <p>In order to encrypt data, a mapping function is required that maps secret inputs to encrypted outputs. It must be easy to compute, hard to invert, have useful algebraic structure and be mathematically provable. A map can be mathematically expressed as \[x \mapsto f(x)\] but is simply one group of elements connected (mapped) to another group of elements. <span class="figure-number" data-fid="mappings">Figure</span> shows various mapping ranging from weak to strong.</p>
         <div class="interactions">
@@ -773,9 +775,9 @@
           It also allows modular exponentiation to be backed up by rich mathematical theory like \(\mathbb{Z}^*_c\) in group theory that provides proofs for the behaviour of the function \(f\).
         </p>
         <p>Addressing the ease of computing \(f\), highly efficient methods exist even for large exponents. The Right-to-Left Binary Method, for example, can compute \(f(g,x,n)\) in \(\Theta(\log x)\) without actually calculating \(g^x\). Therefore, despite the existence of other one-way functions like elliptic curves, lattices, hash functions, isogenies, modular exponentiation is a preferred method for most cryptography.</p>
-        <div class="insight block ref num" data-label="Insight">
+        <div class="insight block ref num" data-label="Insight" data-ref="mod-exp-insight">
           <h4></h4>
-          <p>Modular Exponentiation use prime or semiprime modulo \(n\) in \[f(g,e,n) = g^h \bmod{n}\] and is an elegant cryptographic machine that provides easy forward computation, hard to reverse bijection mapping with rich mathematical theory backing it up.</p>
+          <p>Modular Exponentiation use prime or semiprime modulo \(n\) in \[f(g,h,n) = g^h \bmod{n}\] and is an elegant cryptographic machine that provides easy forward computation, hard to reverse bijection mapping with rich mathematical theory backing it up.</p>
         </div>
         <h3 class="num">Application</h3>
         <p>The perfect mapping of <span class="figure-number" data-fid="mappings">figure</span>d is on the cards but there are still criteria to be addressed. The fixed values in modular exponentiation must be chosen correctly to avoid partial mappings like the one shown in <span class="figure-number" data-fid="mappings">figure</span>c.</p>
@@ -792,9 +794,9 @@
           </li>
           <li>the fixed values (\(h\) or \(g\)) must adhere to the necessary criteria to avoid causing small mapping cycles that repeat, making it easier to brute-force</li>
         </ul>
-        <p>The last point is important. Lagrange’s theorem (group theory) states “the order of any element always divides the order of the group”. This is seen in action with, for example, \(4^x \bmod{17}\) that results in a repeating sequence \(\{4,16,13,1\}\). The 4 is not a generator of the group that is explained in <span class="figure-number" data-fid="exponent-as-input">section</span>. The length of the sequence (4) divides the order of the group (\(n-1 = 16\)). The unpredictable behaviour is four times weaker.</p>
-        <h3 class="num ref">Base as Input</h3>
-        <p>This method is used in RSA encryption that is further discussed in <span class="figure-number" data-fid="inventing-rsa">section</span>. The exponent is kept fixed and the base is the value that gets encrypted. \[f(x,e,n) = x^h \bmod{n}\]</p>
+        <p>The last point is important. Lagrange’s theorem (group theory) states “the order of any element always divides the order of the group”. This is seen in action with, for example, \(4^x \bmod{17}\) that results in a repeating sequence \(\{4,16,13,1\}\). The 4 is not a generator of the group that is explained in <span class="figure-number" data-fid="me-exp">section</span>. The length of the sequence (4) divides the order of the group (\(n-1 = 16\)). The unpredictable behaviour is four times weaker.</p>
+        <h3 class="num ref" data-ref="me-base">Base as Input</h3>
+        <p>This method is used in RSA encryption that is further discussed in <span class="figure-number" data-fid="rsa">section</span>. The exponent is kept fixed and the base is the value that gets encrypted. \[f(x,h,n) = x^h \bmod{n}\]</p>
         <p>The criteria is simple. \(n\) must be prime and \(h\) a coprime with \(n-1\). Change the values of \(h\) and \(n\) below and see how the mapping cycles through the numbers in <span class="figure-number" data-fid="base-mod-clock">figure</span>.</p>
         <div class="interactions">
           <p>\(n\):
@@ -809,7 +811,7 @@
           </p>
           <p>\(h\):
             <span class="number-input-wrapper">
-              <input id="cos-in-mb-e" value="3" type="number" />
+              <input id="cos-in-mb-e" value="5" type="number" />
               <span class="number-controls">
                 <button type="button" class="num-up">▲</button>
                 <button type="button" class="num-down">▼</button>
@@ -822,9 +824,10 @@
           <svg id="cos-mb-clock-svg" class="art-clock-svg" viewBox="0 0 400 400" width="400" height="400"></svg>
           <div class="figure-numbering ref num" data-fig="base-mod-clock" data-label="Figure"><p>Modular clock diagram.</p></div>
         </div>
-        <h3 class="num ref">Exponent as Input</h3>
+        <h3 class="num ref" data-ref="me-exp">Exponent as Input</h3>
         <p>This method is used for Diffie-Hellman and uses the Discrete Logarithm Problem \[X = g^x \bmod{n}\]</p>
-        <p>The criteria here is that \(n\) must be prime (or semiprime for RSA, <span class="figure-number" data-fid="inventing-rsa">section</span>) and \(g\) must be a generator of the group \(\{1,2,...,n-1\}\) (a primitive root modulo \(n\)). A utilization ratio, \(\gamma\), can be expressed as the number of elements utilized, \(|\zeta|\), divided by the total number of elements in the group, \(n-1\). Thus, when \(n=15\) and \(g=2\), \(\zeta = \{2,4,8,1\}\) and the utilization ratio, \[\gamma = \frac{|\zeta|}{n-1}=\frac{4}{14}\] is approximately 0.286. With \(n=19\) and \(g=2\) it cycles through all the numbers.</p>
+        <p>The criteria here is that \(n\) must be prime (or semiprime for RSA, <span class="figure-number" data-fid="rsa">section</span>) and \(g\) must be a generator of the group \(\{1,2,...,n-1\}\). A generator is a primitive root modulo \(n\) and can be confirmed by finding all the prime factors, \(P_1, P_2, \ldots\), of \(n-1\) and computing \(g^{(n-1)/P_i} \bmod{n}\). If any result is 1, \(g\) is not a root.</p>
+        <p>A utilization ratio, \(\gamma\), can be expressed as the number of elements utilized, \(|\zeta|\), divided by the total number of elements in the group, \(n-1\). Thus, when \(n=15\) and \(g=2\), \(\zeta = \{2,4,8,1\}\) and the utilization ratio, \[\gamma = \frac{|\zeta|}{n-1}=\frac{4}{14}\] is approximately 0.286. With \(n=19\) and \(g=2\) it cycles through all the numbers.</p>
         <p><span class="figure-number" data-fid="mod-clock">Figure</span> shows how many numbers are utilised with a clock diagram, depending on the \(n\) and \(g\) values selected in the input boxes.</p>
         <div class="interactions">
           <p>\(n\):
@@ -845,6 +848,7 @@
                 <button type="button" class="num-down">▼</button>
               </span>
             </span>
+            <span class="rootness"></span>
           </p>
           <p class="mod-seq">\(\zeta\) sequence:</p>
           <div id="cos-out-sequence" class="mod-seq-box"></div>
@@ -854,7 +858,7 @@
         <div class="interactions">
           <div id="cos-gammanplot" class="charta framed"></div>
           <div id="cos-tooltip" class="gamman tooltip"></div>
-          <div class="figure-numbering ref num" data-fig="gamma-n-plot" data-label="Figure"><p>Plot of \(\gamma\) against \(n\) with prime \(n\) values highlighted with green lines.</p></div>
+          <div class="figure-numbering ref num" data-fig="gamma-n-plot" data-label="Figure"><p>Plot of \(\gamma\) against \(n\) with prime \(n\) values highlighted with green lines. The legend shows different generators for \(g=2\) to \(7\).</p></div>
         </div>
         <p><span class="figure-number" data-fid="gamma-n-plot">Figure</span> shows a graph of \(\gamma\) over a range of \(n\) values. Even numbers of \(n\) are omitted and prime \(n\) numbers are highlighted with green vertical lines. Click on the points to set \(n\) and \(g\) above and see how each pattern look in <span class="figure-number" data-fid="mod-clock">figure</span>.</p>
         <p>The expectation is that \(\gamma=1\) at every prime but the matching generator \(g\) must also be selected. Switching between the \(g\) values on <span class="figure-number" data-fid="gamma-n-plot">figure</span> reveals the generators for each group of modulus \(n\). There is a procedure for finding a generator for a group but DH typically uses predefined n-g combinations.</p>
@@ -874,7 +878,7 @@
             7/7 &= 1 && \text{(found all factors)} \\
           \end{align}\]
         </p>
-        <p>The list of factors are \[2*2*2*2*3*3*5*7=5040\] That's interesting because 5040 was actually constructed from factors \[2*3*4*5*6*7=5040\] However, 4 and 6 have factors of their own, thus
+        <p>The list of factors are \[2*2*2*2*3*3*5*7=5040\] That's interesting because 5040 was actually constructed from factors \[2*3*4*5*6*7=5040\] However, 4 and 6 have factors of their own.
           \[\begin{align}
             5040&=2*3*4*5*6*7 \\
             &=2*3*(2*2)*5*(2*3)*7 \\
@@ -891,18 +895,19 @@
         </div>
       </section>
       <section>
-        <h2 class="num ref">Inventing RSA</h2>
+        <h2 class="num ref" data-ref="rsa">Inventing RSA</h2>
         <p>With asymmetric cryptography each person has a public key (\(S\), \(R\)) and a private key (\(s\), \(r\)). Anyone can see the public keys but only the owners ever know their own private keys. The sender can encrypt a message with the recipient's public key \(R\) and only the recipient can decrypt the message with the matching private key \(r\). Encryption is established without exchanging any secret keys.</p>
         <div class="interactions inlim">
           <img src="rsa.svg" alt="The RSA workflow." class="art-rsa-img" />
           <div class="figure-numbering ref num" data-fig="rsa-workflow" data-label="Figure"><p>The RSA workflow.</p></div>
         </div>
-        <p>The modular exponentiation method in <span class="figure-number" data-fid="base-as-input">section</span> can be used to encrypt messages. The message \(m\) is used for the base and raised to the power of an encryption key \(e\). The encrypted message \(M\) can be calculated with \[M = m^e \bmod{n}\]</p>
+        <p>The modular exponentiation method in <span class="figure-number" data-fid="me-base">section</span> can be used to encrypt messages. The message \(m\) is used for the base and raised to the power of an encryption key \(e\). The encrypted message \(M\) can be calculated with \[M = m^e \bmod{n}\]</p>
         <p>
           Equation 1 presents the power combination mechanism that is convenient for decryption of \(M\) by applying a decryption key as another power to get back to \(m\).
           \[\begin{align}
             m &= M^d \bmod{n} \\
-            &= m^{e d} \bmod{n}
+            &= {m^e}^d \bmod{n} \\
+            &= m^{ed} \bmod{n}
           \end{align}\]
         </p>
         <p>At this point it's worth switching to modulo congruence notation. It is like an equal sign, just under the condition of mod \(n\). \[4+3 \neq 1\] \[4+3 \equiv 1 \pmod{6}\]</p>
@@ -910,13 +915,13 @@
         <p>The idea is intuitive but finding \(e\) and \(d\) to be able to accomplish encryption and decryption requires a turn in mathematics history.</p>
         <h3 class="num">Mathematical Insights</h3>
         <p>Rivest, Shamir and Adleman published RSA in 1977 in which they derived \(e\) and \(d\) to encrypt and decrypt messages. The RSA authors build on math discovered three centuries earlier. The initial version of Euler's theorem was first published in 1736 as a proof of Fermat's little theorem (published without proof in 1640).</p>
-        <p>An interesting phenomenon can be observed in <span class="figure-number" data-fid="base-as-input">section</span> when \(n\) is prime. Fermat saw that, for \(x \leq n\), \[x = x^n \bmod{n}\] The implications of this discovery can not be overstated since it's also equal to a normal modular operation. A revealing observation here is that there are thus repeating exponents simply equalling \(x\). \[x \equiv x^n \equiv x^{k(n-1)+1} \pmod{n}\] The reader can test this in <span class="figure-number" data-fid="base-as-input">section</span> by taking \(n=11\) and changing \(h\) from 1, to 11, to 21, to 31, and so on. The result is the same for all values of \(k\). The period length, \(n-1\), is a very significant number. It is called Euler's Totient (discovered in 1763) and is denoted \(\varphi(n)\). Dividing by \(x\) results in a form that Euler later proved. It maps all values for \(x\) to 1. \[x/x \equiv x^n/x \equiv x^{n-1} \equiv 1 \pmod{n}\]</p>
+        <p>An interesting phenomenon can be observed in <span class="figure-number" data-fid="me-base">section</span> when \(n\) is prime. Fermat saw that, for \(x \leq n\), \[x = x^n \bmod{n}\] The implications of this discovery can not be overstated since it's also equal to a normal modular operation. A revealing observation is that there are thus repeating exponents simply equalling \(x\). \[x \equiv x^n \equiv x^{k(n-1)+1} \pmod{n}\] The reader can test this in <span class="figure-number" data-fid="me-base">section</span> by taking \(n=11\) and changing \(h\) from 1, to 11, to 21, to 31, and so on. The result is the same for all values of \(k\). The period length, \(n-1\), is a significant number. It is called Euler's Totient (discovered in 1763) and is denoted \(\varphi(n)\). Dividing by \(x\) results in the form that Euler later proved. It maps all values for \(x\) to 1. \[x/x \equiv x^n/x \equiv x^{n-1} \equiv 1 \pmod{n}\]</p>
         <p>Euler's theorem \[m^{\varphi(n)} \equiv 1 \pmod{n}\] shows that there is a power one can raise a base to that results in a remainder of 1 when \(n\) is prime. The exponents \(e\) and \(d\) are calculated with \(\varphi(n)\). First, \(1 \pmod{n}\) is isolated in equation 2. \[m^{ed-1} \equiv 1 \pmod{n} \tag{eq 3}\]</p>
         <p>Secondly, Euler's theorem is modified to handle any multiple of \(\varphi(n)\). \[(m^{\varphi(n)})^k \equiv 1^k \equiv 1 \pmod{n} \tag{eq 4}\]</p>
         <p>Equations 3 and 4 are combined. \[m^{\varphi(n)k} \equiv m^{ed-1} \equiv 1 \pmod{n}\]</p>
         <p>The exponents \(e\) and \(d\) can then be calculated with \[ed-1 = \varphi(n)k \iff ed = \varphi(n)k+1\]</p>
         <p>that can be transformed into modulo form. \[ed \equiv 1 \pmod{\varphi(n)}\]</p>
-        <div class="insight block ref num" data-label="Insight">
+        <div class="insight block ref num" data-label="Insight" data-ref="me-exp-insight">
           <h4></h4>
           <p>The values in modular exponentiation are governed by mod \(n\). The exponents live in a mod \(\varphi(n)\) world. The \(d\) exponent forwards a message encrypted with \(e\) to produce the original message again.</p>
         </div>
@@ -924,7 +929,7 @@
         <p>The original-encryption-decryption workflow can be expressed function wise as \[m \mapsto f(m,e,n) \mapsto f(f(m,e,n),d,n)\] If the message is \(m\), \(e=3\) and \(n=11\), then \(d=7\) \[f(m,3,11) = m^3 \bmod{11}\] and \[\begin{align} f(f(m,3,11),7,11) &= (m^3 \bmod{11})^7 \bmod{11} \\ &= m^{3*7} \bmod{11} \\ &= m \end{align}\]</p>
         <p>For all possible values of \(m\) \[\begin{Bmatrix} 1 \\ 2 \\ 3 \\ 4 \\ 5 \\ 6 \\ 7 \\ 8 \\ 9 \\ 10 \end{Bmatrix} \mapsto \begin{Bmatrix} 1 \\ 8 \\ 5 \\ 9 \\ 4 \\ 7 \\ 2 \\ 6 \\ 3 \\ 10 \end{Bmatrix} \mapsto \begin{Bmatrix} 1 \\ 2 \\ 3 \\ 4 \\ 5 \\ 6 \\ 7 \\ 8 \\ 9 \\ 10 \end{Bmatrix}\]</p>
         <p>A secret value of \(m=2\) maps to an encrypted value of \(M=8\). Decryption applies the inverse mapping of 8 to 2 again. \[2 \mapsto 8 \mapsto 2\]</p>
-        <p>Test it in <span class="figure-number" data-fid="base-as-input">section</span> by setting \(n=11\), \(h=3\) and noting the 2nd number in the \(\zeta\) sequence, it should be 8. Then change to \(h=7\) and note the 8th number, it should be 2.</p>
+        <p>Test it in <span class="figure-number" data-fid="me-base">section</span> by setting \(n=11\), \(h=3\) and noting the 2nd number in the \(\zeta\) sequence, it should be 8. Then change to \(h=7\) and note the 8th number, it should be 2.</p>
         <h3 class="num">Decoupling Modulo and Totient</h3>
         <p>The reader might have noticed that \(e\) and \(d\) are obtained from the \(\varphi(n)\). However, \(n\) is a public number and, thus, anyone will be able to determine \(d\) and decrypt \(M\). Another strategy will be followed to obtain an \(n\) and \(\varphi(n)\). It starts by generating two large prime numbers, \(p\) and \(q\), and calculating the product. \[n = p q\]</p>
         <p>\(n\) is a new semiprime number that can be publicly shared while \(p\) and \(q\) remain secret because of the irreversibility pointed out by <span class="figure-number" data-fid="prime-factors">Insight</span>. Thus, \(p\) and \(q\) can still be used to calculate Euler's Totient: \[\varphi(n) = (p-1)(q-1)\]</p>
@@ -1002,7 +1007,7 @@
         <h2 class="num">Conclusion</h2>
         <p>Prime numbers get far less attention than they should be since they are the atoms of the numbers we use everyday. This article shows how prime numbers are used to secure DH key exchange and RSA. Modular exponentiation is a simple powerful tool that addresses various cryptographic needs.</p>
         <p>People often fall ignorant of the role of mathematics. Euler and Fermat probably did not realise how important their theories would become centuries later. Mathematics is a deep, slow form of knowledge that should not be discarded if its value cannot immediately be realised.</p>
-        <p>The beauty and genius with which the key-exchange, encryption and authentication problems were solved is astonishing. But as always, it was made possible by many discoveries and innovations that came before it. Big or small, don't stop exploring and don't despise small contributions.</p>
+        <p>The beauty and genius with which the key-exchange, encryption and authentication problems were solved is astonishing. But as always, it was made possible by many discoveries and innovations that came before it. Big or small, don't despise mathematical contributions.</p>
       </section>
     </article>
 
@@ -1047,7 +1052,17 @@ function initArticle(p) {
   var mbClockSvg = $id('mb-clock-svg');
   var mbSeqDiv   = $id('out-mb-sequence');
 
+  // Root indicator for the exponent-as-input base g (generator of {1..n-1})
+  function updateRoot() {
+    var span = document.querySelector('#' + p + '-layer .rootness');
+    if (!span) return;
+    var ok = isPrimitiveRoot(parseInt(gDHInput.value), parseInt(nDHInput.value));
+    span.textContent = ok ? ' (root)' : ' (not root)';
+    span.style.color = ok ? 'green' : 'red';
+  }
+
   function drawClock() {
+    updateRoot();
     var n = parseInt(nDHInput.value);
     var g = parseInt(gDHInput.value);
     if (isNaN(n) || isNaN(g) || n < 2) return;
@@ -1241,6 +1256,7 @@ function initArticle(p) {
       gDHInput.value = d.g;
       nDHInput.value = d.n;
       drawClock();
+      updateCalculations();
     }
   });
 

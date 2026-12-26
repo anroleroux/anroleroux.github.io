@@ -381,7 +381,8 @@
         </div>
         <h3 class="num ref" data-ref="me-exp">Exponent as Input</h3>
         <p>This method is used for Diffie-Hellman and uses the Discrete Logarithm Problem \[X = g^x \bmod{n}\]</p>
-        <p>The criteria here is that \(n\) must be prime (or semiprime for RSA, <span class="figure-number" data-fid="rsa">section</span>) and \(g\) must be a generator of the group \(\{1,2,...,n-1\}\) (a primitive root modulo \(n\)). A utilization ratio, \(\gamma\), can be expressed as the number of elements utilized, \(|\zeta|\), divided by the total number of elements in the group, \(n-1\). Thus, when \(n=15\) and \(g=2\), \(\zeta = \{2,4,8,1\}\) and the utilization ratio, \[\gamma = \frac{|\zeta|}{n-1}=\frac{4}{14}\] is approximately 0.286. With \(n=19\) and \(g=2\) it cycles through all the numbers.</p>
+        <p>The criteria here is that \(n\) must be prime (or semiprime for RSA, <span class="figure-number" data-fid="rsa">section</span>) and \(g\) must be a generator of the group \(\{1,2,...,n-1\}\). A generator is a primitive root modulo \(n\) and can be confirmed by finding all the prime factors, \(P_1, P_2, \ldots\), of \(n-1\) and computing \(g^{(n-1)/P_i} \bmod{n}\). If any result is 1, \(g\) is not a root.</p>
+        <p>A utilization ratio, \(\gamma\), can be expressed as the number of elements utilized, \(|\zeta|\), divided by the total number of elements in the group, \(n-1\). Thus, when \(n=15\) and \(g=2\), \(\zeta = \{2,4,8,1\}\) and the utilization ratio, \[\gamma = \frac{|\zeta|}{n-1}=\frac{4}{14}\] is approximately 0.286. With \(n=19\) and \(g=2\) it cycles through all the numbers.</p>
         <p><span class="figure-number" data-fid="mod-clock">Figure</span> shows how many numbers are utilised with a clock diagram, depending on the \(n\) and \(g\) values selected in the input boxes.</p>
         <div class="interactions">
           <p>\(n\):
@@ -412,7 +413,7 @@
         <div class="interactions">
           <div id="alm-gammanplot" class="charta framed"></div>
           <div id="alm-tooltip" class="gamman tooltip"></div>
-          <div class="figure-numbering ref num" data-fig="gamma-n-plot" data-label="Figure"><p>Plot of \(\gamma\) against \(n\) with prime \(n\) values highlighted with green lines.</p></div>
+          <div class="figure-numbering ref num" data-fig="gamma-n-plot" data-label="Figure"><p>Plot of \(\gamma\) against \(n\) with prime \(n\) values highlighted with green lines. The legend shows different generators for \(g=2\) to \(7\).</p></div>
         </div>
         <p><span class="figure-number" data-fid="gamma-n-plot">Figure</span> shows a graph of \(\gamma\) over a range of \(n\) values. Even numbers of \(n\) are omitted and prime \(n\) numbers are highlighted with green vertical lines. Click on the points to set \(n\) and \(g\) above and see how each pattern look in <span class="figure-number" data-fid="mod-clock">figure</span>.</p>
         <p>The expectation is that \(\gamma=1\) at every prime but the matching generator \(g\) must also be selected. Switching between the \(g\) values on <span class="figure-number" data-fid="gamma-n-plot">figure</span> reveals the generators for each group of modulus \(n\). There is a procedure for finding a generator for a group but DH typically uses predefined n-g combinations.</p>
@@ -826,7 +827,8 @@
         </div>
         <h3 class="num ref" data-ref="me-exp">Exponent as Input</h3>
         <p>This method is used for Diffie-Hellman and uses the Discrete Logarithm Problem \[X = g^x \bmod{n}\]</p>
-        <p>The criteria here is that \(n\) must be prime (or semiprime for RSA, <span class="figure-number" data-fid="rsa">section</span>) and \(g\) must be a generator of the group \(\{1,2,...,n-1\}\) (a primitive root modulo \(n\)). A utilization ratio, \(\gamma\), can be expressed as the number of elements utilized, \(|\zeta|\), divided by the total number of elements in the group, \(n-1\). Thus, when \(n=15\) and \(g=2\), \(\zeta = \{2,4,8,1\}\) and the utilization ratio, \[\gamma = \frac{|\zeta|}{n-1}=\frac{4}{14}\] is approximately 0.286. With \(n=19\) and \(g=2\) it cycles through all the numbers.</p>
+        <p>The criteria here is that \(n\) must be prime (or semiprime for RSA, <span class="figure-number" data-fid="rsa">section</span>) and \(g\) must be a generator of the group \(\{1,2,...,n-1\}\). A generator is a primitive root modulo \(n\) and can be confirmed by finding all the prime factors, \(P_1, P_2, \ldots\), of \(n-1\) and computing \(g^{(n-1)/P_i} \bmod{n}\). If any result is 1, \(g\) is not a root.</p>
+        <p>A utilization ratio, \(\gamma\), can be expressed as the number of elements utilized, \(|\zeta|\), divided by the total number of elements in the group, \(n-1\). Thus, when \(n=15\) and \(g=2\), \(\zeta = \{2,4,8,1\}\) and the utilization ratio, \[\gamma = \frac{|\zeta|}{n-1}=\frac{4}{14}\] is approximately 0.286. With \(n=19\) and \(g=2\) it cycles through all the numbers.</p>
         <p><span class="figure-number" data-fid="mod-clock">Figure</span> shows how many numbers are utilised with a clock diagram, depending on the \(n\) and \(g\) values selected in the input boxes.</p>
         <div class="interactions">
           <p>\(n\):
@@ -857,7 +859,7 @@
         <div class="interactions">
           <div id="cos-gammanplot" class="charta framed"></div>
           <div id="cos-tooltip" class="gamman tooltip"></div>
-          <div class="figure-numbering ref num" data-fig="gamma-n-plot" data-label="Figure"><p>Plot of \(\gamma\) against \(n\) with prime \(n\) values highlighted with green lines.</p></div>
+          <div class="figure-numbering ref num" data-fig="gamma-n-plot" data-label="Figure"><p>Plot of \(\gamma\) against \(n\) with prime \(n\) values highlighted with green lines. The legend shows different generators for \(g=2\) to \(7\).</p></div>
         </div>
         <p><span class="figure-number" data-fid="gamma-n-plot">Figure</span> shows a graph of \(\gamma\) over a range of \(n\) values. Even numbers of \(n\) are omitted and prime \(n\) numbers are highlighted with green vertical lines. Click on the points to set \(n\) and \(g\) above and see how each pattern look in <span class="figure-number" data-fid="mod-clock">figure</span>.</p>
         <p>The expectation is that \(\gamma=1\) at every prime but the matching generator \(g\) must also be selected. Switching between the \(g\) values on <span class="figure-number" data-fid="gamma-n-plot">figure</span> reveals the generators for each group of modulus \(n\). There is a procedure for finding a generator for a group but DH typically uses predefined n-g combinations.</p>

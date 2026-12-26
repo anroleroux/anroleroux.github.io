@@ -96,8 +96,8 @@ function plotGammaN(opts) {
     chartsContainer.innerHTML = '';
 
     const gValues = [2, 3, 4, 5, 6, 7];
-    // Only g=2 visible by default
-    const active = new Set([2]);
+    // Visible by default; g=4 is a square, so it is never a generator here
+    const active = new Set([2, 3, 5, 6, 7]);
 
     const series = gValues.map((g, index) => ({
         g,

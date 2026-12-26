@@ -44,14 +44,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="https://d3js.org/d3.v7.min.js"></script>
   <style>
-    /* ── Article meta bar ─────────────────────────────────────────── */
-    .art-version-select {
-      background: none; border: none; font-family: var(--mono); font-size: var(--ts11);
-      letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-muted);
-      cursor: pointer; padding: 0; appearance: none;
-    }
-    .art-version-select:focus { outline: none; }
-
     /* ── Graph container ──────────────────────────────────────────── */
     .art-graph-wrap {
       border: 1px solid var(--rule); border-radius: 2px; overflow: hidden;
@@ -84,7 +76,6 @@
     }
 
     /* ── Cosmos overrides for art-* classes ───────────────────────── */
-    .cosmos .art-version-select { color: var(--bone-muted); }
     .cosmos .art-graph-wrap { border-color: var(--bone-fainter); background: rgba(236,226,200,0.02); }
     .cosmos .art-node-details { border-top-color: var(--bone-fainter); }
     .cosmos .art-detail-title { font-family: var(--display); font-weight: 300; color: var(--bone); }
@@ -158,12 +149,6 @@
       <div class="art-meta-item">
         <span>published</span>
         <span class="art-meta-val">2026-06-22</span>
-      </div>
-      <div class="art-meta-item">
-        <span>version</span>
-        <select class="art-version-select" onchange="if(this.value) window.location.href = this.value;">
-          <option value="ccm.html" selected>1.0</option>
-        </select>
       </div>
       <div class="art-meta-item art-visits" hidden>
         <span>visits</span>
@@ -268,12 +253,6 @@
       <div class="art-meta-item">
         <span>published</span>
         <span class="art-meta-val">2026-06-22</span>
-      </div>
-      <div class="art-meta-item">
-        <span>version</span>
-        <select class="art-version-select" onchange="if(this.value) window.location.href = this.value;">
-          <option value="ccm.html" selected>1.0</option>
-        </select>
       </div>
       <div class="art-meta-item art-visits" hidden>
         <span>visits</span>

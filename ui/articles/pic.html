@@ -45,10 +45,6 @@
   <script src="https://d3js.org/d3.v7.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <style>
-    /* ── Article meta bar ─────────────────────────────────────────── */
-    .art-version-select { background: none; border: none; font-family: var(--mono); font-size: var(--ts11); letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-muted); cursor: pointer; padding: 0; appearance: none; -webkit-appearance: none; }
-    .art-version-select:focus { outline: none; }
-
     /* ── Warning block ────────────────────────────────────────────── */
     .warning.block { border-left: 2px solid #c0521a; padding: var(--ms1) var(--ms3); margin: var(--ms3) 0; background: rgba(192,82,26,0.06); max-width: 66ch; }
     .warning.block h4 { font-family: var(--mono); font-size: var(--ts11); letter-spacing: 1.4px; text-transform: uppercase; color: #c0521a; margin: 0 0 var(--ms-1); font-weight: 500; }
@@ -99,7 +95,6 @@
     .art-rsa-img { display: block; margin: var(--ms3) 0; width: 100%; height: auto; border: 1px solid var(--rule); padding: var(--ms1); box-sizing: border-box; }
 
     /* ── Cosmos overrides ─────────────────────────────────────────── */
-    .cosmos .art-version-select { color: var(--bone-muted); }
     .cosmos .warning.block { border-left-color: #d4855a; background: rgba(212,133,90,0.06); }
     .cosmos .warning.block h4 { color: #d4855a; }
     .cosmos .number-controls button { color: var(--bone-faint); border-color: var(--bone-fainter); background: rgba(236,226,200,0.04); }
@@ -175,16 +170,18 @@
         <span class="art-meta-val">2026-07-22</span>
       </div>
       <div class="art-meta-item">
-        <span>version</span>
-        <select class="art-version-select" onchange="if(this.value) window.location.href = this.value;">
-          <option value="pic.html" selected>1.0</option>
-        </select>
+        <span>updated</span>
+        <button class="art-changes-toggle" type="button" aria-expanded="false" aria-controls="alm-changes">2026-12-26</button>
       </div>
       <div class="art-meta-item art-visits" hidden>
         <span>visits</span>
         <span class="art-meta-val art-visits-total"></span>
         <span class="art-visits-spark"></span>
       </div>
+      <ol class="art-changes" id="alm-changes" hidden>
+        <li><time datetime="2026-12-26">2026-12-26</time><span>Explained how to test whether <em>g</em> is a primitive root, added a live check, and showed more values of <em>g</em> in the gamma plot.</span></li>
+        <li><time datetime="2026-07-22">2026-07-22</time><span>First full version.</span></li>
+      </ol>
     </div>
 
     <nav class="art-toc" id="alm-article-index"><ul></ul></nav>
@@ -618,16 +615,18 @@
         <span class="art-meta-val">2026-07-22</span>
       </div>
       <div class="art-meta-item">
-        <span>version</span>
-        <select class="art-version-select" onchange="if(this.value) window.location.href = this.value;">
-          <option value="pic.html" selected>1.0</option>
-        </select>
+        <span>updated</span>
+        <button class="art-changes-toggle" type="button" aria-expanded="false" aria-controls="cos-changes">2026-12-26</button>
       </div>
       <div class="art-meta-item art-visits" hidden>
         <span>visits</span>
         <span class="art-meta-val art-visits-total"></span>
         <span class="art-visits-spark"></span>
       </div>
+      <ol class="art-changes" id="cos-changes" hidden>
+        <li><time datetime="2026-12-26">2026-12-26</time><span>Explained how to test whether <em>g</em> is a primitive root, added a live check, and showed more values of <em>g</em> in the gamma plot.</span></li>
+        <li><time datetime="2026-07-22">2026-07-22</time><span>First full version.</span></li>
+      </ol>
     </div>
 
     <nav class="art-toc" id="cos-article-index"><ul></ul></nav>

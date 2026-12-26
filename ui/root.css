@@ -237,7 +237,7 @@ a.alm-brand, a.cos-brand { text-decoration: none;}
 .art-lede { font-family: var(--serif); font-size: var(--ts22); line-height: 1.45; color: var(--ink-muted); max-width: 44ch; margin: 0; font-weight: 400; }
 
 /* ── Article meta bar ─────────────────────────────────────────── */
-.art-meta-bar { display: flex; gap: var(--ms5); align-items: baseline; padding: var(--ms1) var(--ms6); border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: var(--ts11); letter-spacing: 0.8px; color: var(--ink-faint); text-transform: uppercase; }
+.art-meta-bar { display: flex; flex-wrap: wrap; gap: var(--ms0) var(--ms5); align-items: baseline; padding: var(--ms1) var(--ms6); border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: var(--ts11); letter-spacing: 0.8px; color: var(--ink-faint); text-transform: uppercase; }
 .art-meta-item { display: flex; gap: var(--ms-2); align-items: baseline; }
 .art-meta-val { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 /* Visits sparkline — hidden until the edge function returns a series. The
@@ -246,6 +246,16 @@ a.alm-brand, a.cos-brand { text-decoration: none;}
 .art-visits { align-items: center; }
 .art-visits-spark { display: inline-flex; align-items: center; }
 .art-visits-spark .spark-svg { display: block; overflow: visible; }
+
+/* ── Article changes ──────────────────────────────────────────────
+   The "updated" date opens a list of changes on its own row of the bar. */
+.art-changes-toggle { background: none; border: none; padding: var(--ms-2) 0; margin: calc(-1 * var(--ms-2)) 0; font: inherit; letter-spacing: inherit; font-variant-numeric: tabular-nums; color: var(--ink-muted); cursor: pointer; }
+.art-changes-toggle::after { content: " ▾"; }
+.art-changes-toggle[aria-expanded="true"]::after { content: " ▴"; }
+.art-changes[hidden] { display: none; }
+.art-changes { flex-basis: 100%; order: 1; list-style: none; margin: 0; padding: 0; max-width: 66ch; font-family: var(--serif); font-size: var(--ts16); line-height: 1.4; letter-spacing: 0; text-transform: none; color: var(--ink-muted); }
+.art-changes li { display: grid; grid-template-columns: auto 1fr; gap: var(--ms1); align-items: baseline; padding: var(--ms-2) 0; border-top: 1px solid var(--rule); }
+.art-changes time { font-family: var(--mono); font-size: var(--ts11); font-variant-numeric: tabular-nums; }
 
 /* ── Article TOC ──────────────────────────────────────────────── */
 .art-toc { padding: var(--ms2) var(--ms6); border-bottom: 1px solid var(--rule); }
@@ -587,6 +597,9 @@ a.alm-brand, a.cos-brand { text-decoration: none;}
 .cosmos .art-lede { color: var(--bone-muted); font-family: var(--display); }
 .cosmos .art-meta-bar { border-bottom-color: var(--bone-fainter); color: var(--bone-faint); }
 .cosmos .art-meta-val { color: var(--bone-muted); }
+.cosmos .art-changes-toggle, .cosmos .art-changes { color: var(--bone-muted); }
+.cosmos .art-changes { font-family: var(--display); }
+.cosmos .art-changes li { border-top: 1px solid var(--bone-fainter); }
 .cosmos .art-toc { border-bottom-color: var(--bone-fainter); }
 .cosmos .art-toc a { color: var(--bone-faint); }
 .cosmos .art-toc a:hover { color: var(--gold); }

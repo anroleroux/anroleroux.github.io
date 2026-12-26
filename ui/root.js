@@ -172,6 +172,20 @@ if (scrollTopBtn) {
   });
 }
 
+/* ── Article changes ──────────────────────────────────────────────
+   The "updated" date opens the list of changes. Both theme layers have a copy,
+   so they open and close together. */
+let changesToggles = document.querySelectorAll('.art-changes-toggle');
+changesToggles.forEach(function(btn){
+  btn.addEventListener('click', function(){
+    let open = btn.getAttribute('aria-expanded') !== 'true';
+    changesToggles.forEach(function(b){
+      b.setAttribute('aria-expanded', open);
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+    });
+  });
+});
+
 function pad2(n){ return String(n).padStart(2, '0'); }
 
 let runUpdates = function(){};

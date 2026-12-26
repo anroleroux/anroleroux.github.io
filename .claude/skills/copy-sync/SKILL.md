@@ -77,6 +77,9 @@ right HTML slot, but don't treat the label or markers as literal text:
 - **`<pill X>`** → a pill component (`<span class="pill …">X</span>`).
 - **`<date>`, `<version dropdown>`, `_space_`, `<space>`** → dynamic/interactive
   placeholders; no static text to match.
+  `<version dropdown>` is now the "updated" date and its `.art-changes` list (see
+  `pic.html`): a dated one-sentence entry per change a reader would notice, newest
+  first. Articles without such changes show only the published date.
 - **`Insert figure` / `Insert Input Field` / `Insert Output …` blocks** (with
   their own `Description:` / `ID:` / `Caption:` / `Label:` fields) → an inserted
   component. The `Description:` under an `Insert` is a **spec for building the

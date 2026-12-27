@@ -7,42 +7,30 @@ var MOON_SYN_MS = 29.53058867 * 86400000;
 
 var RADII = [240, 204, 168, 134, 102, 72, 44];
 
-// Smihula wave: chirp model — frequency linearly interpolated from previous
-// cycle (30 yr) to current cycle (25 yr), normalised so one revolution = 25 yr.
-// frac(t) = (t/T_p + (1/T_c − 1/T_p)·t²/(2T_c)) / (T_c·(1/T_p + 1/T_c)/2)
+// Smihula wave: a sine whose cycles shorten along an S-curve, from SM_LONG years in the
+// distant past to SM_SHORT in the far future. The frequency is then an S-curve too, and
+// adding it up over time (its integral) gives the phase exactly. SM_MID and SM_WIDTH are
+// fitted to the years Smihula's waves began: 1600, 1780, 1880, 1940, 1985 and 2015. The two
+// limits are a choice, as six dates cannot settle them. Explained in smihula.html.
 var SMIHULA_START = Date.UTC(2015, 0, 1);
-var SMIHULA_T_PREV = 30;   // previous cycle length (years)
-var SMIHULA_T_CURR = 25;   // current cycle length (years)
-var SMIHULA_DEN = SMIHULA_T_CURR * (1/SMIHULA_T_PREV + 1/SMIHULA_T_CURR) / 2;
-function smihulaCycleFrac(now) {
-  var t = (now - SMIHULA_START) / (365.25 * 86400000);
-  if (t < 0 || t > SMIHULA_T_CURR) {   // other cycles: follow the global chirp below
-    var phase = smihulaGlobalPhase(2015 + t);
-    return phase - Math.floor(phase);
-  }
-  var num = t / SMIHULA_T_PREV
-          + (1/SMIHULA_T_CURR - 1/SMIHULA_T_PREV) * t * t / (2 * SMIHULA_T_CURR);
-  return Math.max(0, Math.min(1, num / SMIHULA_DEN));
-}
+var SM_LONG = 250, SM_SHORT = 20;    // cycle lengths at the extremes (years)
+var SM_MID = 1981, SM_WIDTH = 78;    // middle and width of the frequency's S-curve (years)
+var SM_RISE = 1 / SM_SHORT - 1 / SM_LONG;
 
-// Global Smihula phase — linear chirp anchored at cycle midpoints:
-// ω(2000)=1/30, ω(2027.5)=1/25; capped at ω_min=1/100 for deep history.
-// Φ(t) = cycles accumulated since 2015 (negative = past, positive = future).
-var SM_K       = (1/SMIHULA_T_CURR - 1/SMIHULA_T_PREV) / 27.5;
-var SM_W0      = 1 / SMIHULA_T_PREV;
-var SM_WMIN    = 1 / 100;
-var SM_TCROSS  = 2000 + (SM_WMIN - SM_W0) / SM_K;
-var SM_PHICROSS = SM_W0*(2015 - SM_TCROSS) + SM_K/2*(225 - (SM_TCROSS-2000)*(SM_TCROSS-2000));
+// Cycles per year around year t
+function smihulaFreq(t) { return 1 / SM_LONG + SM_RISE / (1 + Math.exp((SM_MID - t) / SM_WIDTH)); }
+
+// Length in years of the cycle around year t
+function smihulaCycleYears(t) { return 1 / smihulaFreq(t); }
+
+// Cycles since 2015 (negative = past, positive = future): the integral of smihulaFreq
 function smihulaGlobalPhase(t) {
-  var d = t - 2000;
-  if (t >= 2015)      return SM_W0*(t-2015) + SM_K/2*(d*d - 225);
-  if (t >= SM_TCROSS) return -(SM_W0*(2015-t) + SM_K/2*(225 - d*d));
-  return -(SM_WMIN*(SM_TCROSS-t) + SM_PHICROSS);
+  function rise(t) { return SM_WIDTH * Math.log(1 + Math.exp((t - SM_MID) / SM_WIDTH)); }
+  return (t - 2015) / SM_LONG + SM_RISE * (rise(t) - rise(2015));
 }
-
-// Length in years of the Smihula cycle around year t: the inverse of ω(t).
-function smihulaCycleYears(t) {
-  return 1 / Math.max(SM_WMIN, SM_W0 + SM_K * (t - 2000));
+function smihulaCycleFrac(now) {
+  var phase = smihulaGlobalPhase(2015 + (now - SMIHULA_START) / (365.25 * 86400000));
+  return phase - Math.floor(phase);
 }
 
 // Inverse of smihulaGlobalPhase: the year at which a given phase is reached.

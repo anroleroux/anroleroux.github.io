@@ -53,7 +53,7 @@
     flex: 1 0 auto; position: relative; box-sizing: border-box; padding: var(--ms2) 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
-  .orrery-stage h1 { margin: 0; padding: 0; font-weight: 400; }
+  .orrery-stage h1 { margin: 0 0 var(--ms0); padding: 0; font-weight: 400; }
   /* Fit the dial and time bar on one screen */
   .orrery-stage #alm-rings svg, .orrery-stage #cos-rings svg { height: clamp(300px, calc(100svh - 5 * var(--ms6) + var(--ms2)), 640px); }
   /* Hidden, but keeping its space: the waves are placed by it */
@@ -107,23 +107,31 @@
   .almanac .event-technology { color: var(--accent); }
   .almanac .event-science { color: #1f6480; }
   .almanac .event-mathematics { color: #3f6b2c; }
-  .almanac .event-wars { color: #b01e55; }
+  .almanac .event-politics { color: #b01e55; }
   .almanac .event-greeks { color: #0b7a75; }
   .almanac .event-romans { color: #86690a; }
   .almanac .event-bible { color: #5a4636; }
   .almanac .event-medieval { color: #3f4fa3; }
+  .almanac .event-earlymodern { color: #7d3a96; }
   .almanac .event text { fill: var(--ink); stroke: var(--paper); }
   .cosmos .event-technology { color: #f0946c; }
   .cosmos .event-science { color: #7cc4dc; }
   .cosmos .event-mathematics { color: #93cf7e; }
-  .cosmos .event-wars { color: #f07aa6; }
+  .cosmos .event-politics { color: #f07aa6; }
   .cosmos .event-greeks { color: #5fd3c4; }
   .cosmos .event-romans { color: #e3d46b; }
   .cosmos .event-bible { color: #e9e2d3; }
   .cosmos .event-medieval { color: #93a5f5; }
+  .cosmos .event-earlymodern { color: #cf9df2; }
   .cosmos .event text { fill: var(--bone); stroke: var(--ink); }
 
-  .orrery-waves { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  /* ── Ages: labelled bands behind the waves ── */
+  .orrery-ages rect { fill: currentColor; }
+  .orrery-ages text { font-family: var(--mono); font-size: var(--ts10); letter-spacing: 1.6px; text-transform: uppercase; text-anchor: middle; fill: currentColor; }
+  .almanac .orrery-ages { color: var(--ink-faint); }
+  .cosmos .orrery-ages { color: var(--gold-soft); }
+
+  .orrery-ages, .orrery-waves { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   </style>
 
 </head>
@@ -181,6 +189,7 @@
     </nav>
 
     <main class="orrery-stage">
+      <svg class="orrery-ages" id="alm-ages" aria-hidden="true"></svg>
       <svg class="orrery-waves" id="alm-waves" aria-hidden="true"></svg>
       <h1 class="alm-section-num">Time Orrery</h1>
       <div id="alm-rings"></div>
@@ -230,6 +239,7 @@
     </nav>
 
     <main class="orrery-stage">
+      <svg class="orrery-ages" id="cos-ages" aria-hidden="true"></svg>
       <svg class="orrery-waves" id="cos-waves" aria-hidden="true"></svg>
       <h1 class="cos-section-eyebrow">Time Orrery</h1>
       <div id="cos-rings"></div>
@@ -404,6 +414,40 @@ function makeWaves(svgId, ringsId, colour, updateRings) {
   };
 }
 
+// ── Ages ──────────────────────────────────────────────────────
+var showAges = true;
+var AGE_TOP = 256;   // half the height of the bands, in dial units: just past the outer ring
+
+function makeAges(svgId, ringsId) {
+  var svg = document.getElementById(svgId);
+  var dial = document.querySelector('#' + ringsId + ' svg');
+  var layer = svg.closest('.almanac, .cosmos');
+  var bands = AGES.map(function(age, i) {
+    var rect = document.createElementNS(SVG_NS, 'rect'), text = document.createElementNS(SVG_NS, 'text');
+    rect.setAttribute('opacity', i % 2 ? 0.16 : 0.06);
+    text.textContent = age.name;
+    svg.append(rect, text);
+    return { rect: rect, text: text, from: makeDate(age.from, 0, 1) };
+  });
+
+  return function update(t) {
+    svg.style.visibility = showAges ? '' : 'hidden';
+    if (!showAges || layer.style.opacity === '0') return;
+    var m = measure(svg, dial);
+    if (!m) return;
+    var pxPerMs = m.unitsPerYear * m.k / YEAR_MS, top = m.cy - AGE_TOP * m.k;
+    function x(date) { return clamp(m.cx + (date - t) * pxPerMs, 0, m.width); }
+    bands.forEach(function(band, i) {
+      var from = x(band.from), to = i + 1 < bands.length ? x(bands[i + 1].from) : m.width;
+      band.rect.setAttribute('x', from.toFixed(1)); band.rect.setAttribute('width', (to - from).toFixed(1));
+      band.rect.setAttribute('y', top.toFixed(1));  band.rect.setAttribute('height', (2 * AGE_TOP * m.k).toFixed(1));
+      // The name stays centred on the part of the band that is on the page
+      band.text.setAttribute('x', ((from + to) / 2).toFixed(1)); band.text.setAttribute('y', (top - 6).toFixed(1));
+      band.text.setAttribute('visibility', to - from > band.text.getComputedTextLength() + 8 ? 'inherit' : 'hidden');
+    });
+  };
+}
+
 // ── Time bar ──────────────────────────────────────────────────
 // The window's width is the visible span on a log scale, so one drag covers a
 // minute to centuries. Its middle is the moment the dial shows.
@@ -531,13 +575,13 @@ var spans = [];   // of all groups, as they share the space
 EVENT_GROUPS.forEach(function(group) {
   group.shown = true;
   group.events.forEach(function(e) {
-    var start = parseDay(e.date), end = e.end ? parseDay(e.end) : null;
+    var start = parseDay(e.date), end = e.ongoing ? new Date(+now) : e.end ? parseDay(e.end) : null;
     var event = { group: group, title: e.title, text: e.text, priority: e.priority,
       time: +start, end: end ? +end : +start, isSpan: !!end,
       when: e.when || (end ? yearRange(start.getFullYear(), end.getFullYear()) : dayText(start)) };
     // Height off the centre in dial units, or null to follow the group's wave
-    event.y = group.ring !== undefined ? null
-      : end ? spanY(e.title, event.time, event.end, spans) : scatterY(e.title);
+    event.y = end ? spanY(e.title, event.time, event.end, spans)
+      : group.ring !== undefined ? null : scatterY(e.title);
     if (end) spans.push(event);
     EVENTS.push(event);
   });
@@ -737,14 +781,15 @@ addToggle('Orrery', function() { return showDial; }, function(on) {
   document.getElementById('live-wrapper').classList.toggle('dial-off', !on);
   document.querySelectorAll('.dial-hint').forEach(function(n) { n.textContent = on ? 'tap a planet or event' : 'tap an event'; });
 });
+addToggle('Ages', function() { return showAges; }, function(on) { showAges = on; });
 addToggle('Waves through planets', function() { return throughPlanets; }, function(on) { throughPlanets = on; });
 
 // ── Drawing ───────────────────────────────────────────────────
-// Waves come before bars: the first wave drawn sets the opening span.
+// Ages come before bars: the first one measured sets the opening span.
 var almRings = makeRings('alm-rings', 'almanac', 640), cosRings = makeRings('cos-rings', 'cosmos', 640);
 var updates = [
-  almRings, makeWaves('alm-waves', 'alm-rings', '#1c1610', almRings), makeEvents('alm-events', 'alm-rings', almRings),
-  cosRings, makeWaves('cos-waves', 'cos-rings', '#c8a35d', cosRings), makeEvents('cos-events', 'cos-rings', cosRings),
+  almRings, makeAges('alm-ages', 'alm-rings'), makeWaves('alm-waves', 'alm-rings', '#1c1610', almRings), makeEvents('alm-events', 'alm-rings', almRings),
+  cosRings, makeAges('cos-ages', 'cos-rings'), makeWaves('cos-waves', 'cos-rings', '#c8a35d', cosRings), makeEvents('cos-events', 'cos-rings', cosRings),
   makeTimeBar('alm-time-bar'), makeTimeBar('cos-time-bar'),
 ];
 function draw() {

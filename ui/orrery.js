@@ -40,6 +40,11 @@ function smihulaGlobalPhase(t) {
   return -(SM_WMIN*(SM_TCROSS-t) + SM_PHICROSS);
 }
 
+// Length in years of the Smihula cycle around year t: the inverse of ω(t).
+function smihulaCycleYears(t) {
+  return 1 / Math.max(SM_WMIN, SM_W0 + SM_K * (t - 2000));
+}
+
 // Inverse of smihulaGlobalPhase: the year at which a given phase is reached.
 function smihulaYearAt(phase) {
   var lo = -10000, hi = 10000;

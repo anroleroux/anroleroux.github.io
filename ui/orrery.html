@@ -278,9 +278,11 @@ function wavesShifted() { return throughPlanets && showDial; }
 var START_UNITS_PER_YEAR = 10;   // opening scale, in dial units (outer ring radius = 240)
 
 // A wave fades out as zooming out shortens it, from FADE_FROM_PX down to nothing at
-// FADE_TO_PX. A clicked planet's wave always shows, as a solid line; below MIN_WAVE_PX
-// it is too dense to draw, so the edges of the band it fills are shown instead.
+// FADE_TO_PX. The Smihula wave never fades, so it is left when the others have gone. A
+// clicked planet's wave always shows too, as a solid line. Where a wave gets shorter than
+// MIN_WAVE_PX it is too dense to draw, so the edges of the band it fills are shown instead.
 var FADE_FROM_PX = 48, FADE_TO_PX = 16, MIN_WAVE_PX = 6;
+var SMIHULA = 0;   // index into RADII
 var YEAR_MS = 365.25 * 86400000;
 
 // The view: how much time fits across the page, and how far from now it sits
@@ -361,15 +363,15 @@ function makeWaves(svgId, ringsId, colour, updateRings) {
     var x1 = x0 + m.width / k;
     svg.setAttribute('viewBox', [x0, y0, m.width / k, m.height / k].join(' '));
 
-    var data = getRingData(now);
+    var data = getRingData(now), yearNow = now.getFullYear() + data[3].frac;
 
     axis.setAttribute('visibility', wavesShifted() ? 'hidden' : 'visible');
     paths.forEach(function(path, i) {
       var r = RADII[i], period = PERIODS[i];
-      var wave = (period || SMIHULA_T_CURR) * unitsPerYear;
+      var wave = period * unitsPerYear;
 
       var solid = i === selected;
-      var fade = solid ? 1 : clamp((wave * k - FADE_TO_PX) / (FADE_FROM_PX - FADE_TO_PX), 0, 1);
+      var fade = solid || i === SMIHULA ? 1 : clamp((wave * k - FADE_TO_PX) / (FADE_FROM_PX - FADE_TO_PX), 0, 1);
       path.setAttribute('visibility', fade ? 'visible' : 'hidden');
       [links[i], joints[i]].forEach(function(n) {
         n.setAttribute('visibility', fade && showDial && !throughPlanets ? 'visible' : 'hidden');
@@ -384,15 +386,16 @@ function makeWaves(svgId, ringsId, colour, updateRings) {
       joints[i].setAttribute('opacity', solid ? 1 : fade.toFixed(3));
       joints[i].setAttribute('cy', y);
 
-      if (wave * k < MIN_WAVE_PX) {
-        path.setAttribute('d', 'M ' + x0 + ' ' + -r + ' H ' + x1 + ' M ' + x1 + ' ' + r + ' H ' + x0);
-        return;
-      }
-
-      var px = momentX(i, data);
-      var step = Math.min(4, wave / 48), d = '';
-      for (var x = x0; x <= x1 + step; x += step) {
-        d += (d ? ' L ' : 'M ') + x.toFixed(2) + ' ' + waveY(i, data, now, (x - px) / unitsPerYear).toFixed(2);
+      // Smihula cycles get shorter over time, so the wave can turn into a band part way
+      var px = momentX(i, data), d = '';
+      for (var x = x0; x <= x1 + 4; x += Math.min(4, wave / 48)) {
+        var years = (x - px) / unitsPerYear;
+        if (!period) wave = smihulaCycleYears(yearNow + years) * unitsPerYear;
+        if (wave * k < MIN_WAVE_PX) {
+          d += ' M ' + x.toFixed(2) + ' ' + -r + ' H ' + x1 + ' M ' + x.toFixed(2) + ' ' + r + ' H ' + x1;
+          break;
+        }
+        d += (d ? ' L ' : 'M ') + x.toFixed(2) + ' ' + waveY(i, data, now, years).toFixed(2);
       }
       path.setAttribute('d', d);
     });

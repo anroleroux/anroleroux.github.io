@@ -172,7 +172,7 @@ var EVENT_GROUPS = [
   ] },
   // Dates are estimates. Before the kings they follow the Bible’s own count (1 Kings 6:1);
   // many scholars place Moses and the Exodus in the 13th century BC instead.
-  { name: 'Bible', key: 'bible', brief: true, events: [
+  { name: 'Biblical era', key: 'bible', brief: true, events: [
     { date: '-1526-01-01', when: 'estimated 1526 – 1406 BC', end: '-1406-01-01', priority: 1, title: 'Moses', text: 'Led the Israelites out of Egypt and received the Ten Commandments. Many scholars see him as a legendary figure, or place him in the 13th century BC.' },
     { date: '-1529-01-01', when: 'estimated 1529 – 1406 BC', end: '-1406-06-01', priority: 3, title: 'Aaron', text: 'Elder brother of Moses and first high priest of Israel.' },
     { date: '-1480-01-01', when: 'estimated 1480 – 1370 BC', end: '-1370-01-01', priority: 2, title: 'Joshua', text: 'Followed Moses as leader and brought the Israelites into Canaan.' },

@@ -53,9 +53,12 @@
     flex: 1 0 auto; position: relative; box-sizing: border-box; padding: var(--ms2) 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
-  .orrery-stage h1 { margin: 0; padding: 0; font-weight: 400; }
+  .orrery-stage h1 { margin: 0 0 var(--ms0); padding: 0; font-weight: 400; }
+  .orrery-verse { width: 100%; max-width: 960px; box-sizing: border-box; margin: 0 0 var(--ms0); padding: 0 var(--ms1); font-size: var(--ts15); line-height: 1.75; }
+  .almanac .orrery-verse { color: var(--ink-muted); }
+  .cosmos .orrery-verse { color: var(--bone-muted); }
   /* Fit the dial and time bar on one screen */
-  .orrery-stage #alm-rings svg, .orrery-stage #cos-rings svg { height: clamp(300px, calc(100svh - 5 * var(--ms6) + var(--ms2)), 640px); }
+  .orrery-stage #alm-rings svg, .orrery-stage #cos-rings svg { height: clamp(300px, calc(100svh - 5 * var(--ms6)), 640px); }
   /* Hidden, but keeping its space: the waves are placed by it */
   .dial-off #alm-rings, .dial-off #cos-rings { visibility: hidden; }
 
@@ -101,29 +104,38 @@
   .time-toggles { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--ms1); margin-top: var(--ms-1); }
   .time-groups, .time-options { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ms-4); }
   .time-toggles label { display: flex; align-items: center; gap: var(--ms-4); cursor: pointer; }
+  .time-options a { color: inherit; }
   .time-toggles input { margin: 0; cursor: pointer; }
   .almanac .time-toggles input { accent-color: var(--accent); }
   .cosmos .time-toggles input { accent-color: var(--gold); color-scheme: dark; }
   .almanac .event-technology { color: var(--accent); }
   .almanac .event-science { color: #1f6480; }
   .almanac .event-mathematics { color: #3f6b2c; }
-  .almanac .event-wars { color: #b01e55; }
+  .almanac .event-politics { color: #b01e55; }
   .almanac .event-greeks { color: #0b7a75; }
   .almanac .event-romans { color: #86690a; }
   .almanac .event-bible { color: #5a4636; }
   .almanac .event-medieval { color: #3f4fa3; }
+  .almanac .event-earlymodern { color: #7d3a96; }
   .almanac .event text { fill: var(--ink); stroke: var(--paper); }
   .cosmos .event-technology { color: #f0946c; }
   .cosmos .event-science { color: #7cc4dc; }
   .cosmos .event-mathematics { color: #93cf7e; }
-  .cosmos .event-wars { color: #f07aa6; }
+  .cosmos .event-politics { color: #f07aa6; }
   .cosmos .event-greeks { color: #5fd3c4; }
   .cosmos .event-romans { color: #e3d46b; }
   .cosmos .event-bible { color: #e9e2d3; }
   .cosmos .event-medieval { color: #93a5f5; }
+  .cosmos .event-earlymodern { color: #cf9df2; }
   .cosmos .event text { fill: var(--bone); stroke: var(--ink); }
 
-  .orrery-waves { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  /* ── Ages: labelled bands behind the waves ── */
+  .orrery-ages rect { fill: currentColor; }
+  .orrery-ages text { font-family: var(--mono); font-size: var(--ts10); letter-spacing: 1.6px; text-transform: uppercase; text-anchor: middle; fill: currentColor; }
+  .almanac .orrery-ages { color: var(--ink-faint); }
+  .cosmos .orrery-ages { color: var(--gold-soft); }
+
+  .orrery-ages, .orrery-waves { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   </style>
 
 </head>
@@ -181,7 +193,9 @@
     </nav>
 
     <main class="orrery-stage">
+      <svg class="orrery-ages" id="alm-ages" aria-hidden="true"></svg>
       <svg class="orrery-waves" id="alm-waves" aria-hidden="true"></svg>
+      <p class="orrery-verse">Teach us to number our days, that we may gain a heart of wisdom</p>
       <h1 class="alm-section-num">Time Orrery</h1>
       <div id="alm-rings"></div>
       <svg class="orrery-events" id="alm-events"></svg>
@@ -195,7 +209,7 @@
         </div>
         <div class="time-labels"><span class="time-from"></span><span class="time-mid"></span><span class="time-to"></span></div>
         <div class="time-help"><span>drag ends to zoom · slide to travel</span><button class="sp-scrub-btn time-now">now</button></div>
-        <div class="time-toggles"><div class="time-groups"></div><div class="time-options"></div></div>
+        <div class="time-toggles"><div class="time-groups"></div><div class="time-options"><a href="smihula.html">About the Smihula wave →</a></div></div>
       </div>
     </main>
 
@@ -229,7 +243,9 @@
     </nav>
 
     <main class="orrery-stage">
+      <svg class="orrery-ages" id="cos-ages" aria-hidden="true"></svg>
       <svg class="orrery-waves" id="cos-waves" aria-hidden="true"></svg>
+      <p class="orrery-verse">Teach us to number our days, that we may gain a heart of wisdom</p>
       <h1 class="cos-section-eyebrow">Time Orrery</h1>
       <div id="cos-rings"></div>
       <svg class="orrery-events" id="cos-events"></svg>
@@ -243,7 +259,7 @@
         </div>
         <div class="time-labels"><span class="time-from"></span><span class="time-mid"></span><span class="time-to"></span></div>
         <div class="time-help"><span>drag ends to zoom · slide to travel</span><button class="sp-scrub-btn time-now">now</button></div>
-        <div class="time-toggles"><div class="time-groups"></div><div class="time-options"></div></div>
+        <div class="time-toggles"><div class="time-groups"></div><div class="time-options"><a href="smihula.html">About the Smihula wave →</a></div></div>
       </div>
     </main>
 
@@ -275,12 +291,16 @@ var throughPlanets = false;
 // run through, so `throughPlanets` has no effect
 var showDial = true;
 function wavesShifted() { return throughPlanets && showDial; }
+// Can narrow the waves down to the main ones. A clicked planet's wave still shows.
+var priorityWaves = true, PRIORITY = [0, 3, 4];   // Smihula, solar and lunar, as indexes into RADII
 var START_UNITS_PER_YEAR = 10;   // opening scale, in dial units (outer ring radius = 240)
 
 // A wave fades out as zooming out shortens it, from FADE_FROM_PX down to nothing at
-// FADE_TO_PX. A clicked planet's wave always shows, as a solid line; below MIN_WAVE_PX
-// it is too dense to draw, so the edges of the band it fills are shown instead.
+// FADE_TO_PX. The Smihula wave never fades, so it is left when the others have gone. A
+// clicked planet's wave always shows too, as a solid line. Where a wave gets shorter than
+// MIN_WAVE_PX it is too dense to draw, so the edges of the band it fills are shown instead.
 var FADE_FROM_PX = 48, FADE_TO_PX = 16, MIN_WAVE_PX = 6;
+var SMIHULA = 0;   // index into RADII
 var YEAR_MS = 365.25 * 86400000;
 
 // The view: how much time fits across the page, and how far from now it sits
@@ -353,7 +373,7 @@ function makeWaves(svgId, ringsId, colour, updateRings) {
     // Redraw only once the waves have moved visibly
     var moment = Math.floor(now / Math.min(3600000, 0.05 / unitsPerYear * YEAR_MS));
     var selected = updateRings.selected();
-    var key = [throughPlanets, showDial, selected, m.width, m.height, m.cx, m.cy, k, spanMs, moment].join();
+    var key = [throughPlanets, priorityWaves, showDial, selected, m.width, m.height, m.cx, m.cy, k, spanMs, moment].join();
     if (key === drawn) return;
     drawn = key;
 
@@ -361,15 +381,15 @@ function makeWaves(svgId, ringsId, colour, updateRings) {
     var x1 = x0 + m.width / k;
     svg.setAttribute('viewBox', [x0, y0, m.width / k, m.height / k].join(' '));
 
-    var data = getRingData(now);
+    var data = getRingData(now), yearNow = now.getFullYear() + data[3].frac;
 
     axis.setAttribute('visibility', wavesShifted() ? 'hidden' : 'visible');
     paths.forEach(function(path, i) {
       var r = RADII[i], period = PERIODS[i];
-      var wave = (period || SMIHULA_T_CURR) * unitsPerYear;
+      var wave = period * unitsPerYear;
 
       var solid = i === selected;
-      var fade = solid ? 1 : clamp((wave * k - FADE_TO_PX) / (FADE_FROM_PX - FADE_TO_PX), 0, 1);
+      var fade = solid ? 1 : priorityWaves && PRIORITY.indexOf(i) < 0 ? 0 : i === SMIHULA ? 1 : clamp((wave * k - FADE_TO_PX) / (FADE_FROM_PX - FADE_TO_PX), 0, 1);
       path.setAttribute('visibility', fade ? 'visible' : 'hidden');
       [links[i], joints[i]].forEach(function(n) {
         n.setAttribute('visibility', fade && showDial && !throughPlanets ? 'visible' : 'hidden');
@@ -384,17 +404,52 @@ function makeWaves(svgId, ringsId, colour, updateRings) {
       joints[i].setAttribute('opacity', solid ? 1 : fade.toFixed(3));
       joints[i].setAttribute('cy', y);
 
-      if (wave * k < MIN_WAVE_PX) {
-        path.setAttribute('d', 'M ' + x0 + ' ' + -r + ' H ' + x1 + ' M ' + x1 + ' ' + r + ' H ' + x0);
-        return;
-      }
-
-      var px = momentX(i, data);
-      var step = Math.min(4, wave / 48), d = '';
-      for (var x = x0; x <= x1 + step; x += step) {
-        d += (d ? ' L ' : 'M ') + x.toFixed(2) + ' ' + waveY(i, data, now, (x - px) / unitsPerYear).toFixed(2);
+      // Smihula cycles get shorter over time, so the wave can turn into a band part way
+      var px = momentX(i, data), d = '';
+      for (var x = x0; x <= x1 + 4; x += Math.min(4, wave / 48)) {
+        var years = (x - px) / unitsPerYear;
+        if (!period) wave = smihulaCycleYears(yearNow + years) * unitsPerYear;
+        if (wave * k < MIN_WAVE_PX) {
+          d += ' M ' + x.toFixed(2) + ' ' + -r + ' H ' + x1 + ' M ' + x.toFixed(2) + ' ' + r + ' H ' + x1;
+          break;
+        }
+        d += (d ? ' L ' : 'M ') + x.toFixed(2) + ' ' + waveY(i, data, now, years).toFixed(2);
       }
       path.setAttribute('d', d);
+    });
+  };
+}
+
+// ── Ages ──────────────────────────────────────────────────────
+var showAges = false;
+var AGE_TOP = 256;   // half the height of the bands, in dial units: just past the outer ring
+
+function makeAges(svgId, ringsId) {
+  var svg = document.getElementById(svgId);
+  var dial = document.querySelector('#' + ringsId + ' svg');
+  var layer = svg.closest('.almanac, .cosmos');
+  var bands = AGES.map(function(age, i) {
+    var rect = document.createElementNS(SVG_NS, 'rect'), text = document.createElementNS(SVG_NS, 'text');
+    rect.setAttribute('opacity', i % 2 ? 0.16 : 0.06);
+    text.textContent = age.name;
+    svg.append(rect, text);
+    return { rect: rect, text: text, from: makeDate(age.from, 0, 1) };
+  });
+
+  return function update(t) {
+    svg.style.visibility = showAges ? '' : 'hidden';
+    if (!showAges || layer.style.opacity === '0') return;
+    var m = measure(svg, dial);
+    if (!m) return;
+    var pxPerMs = m.unitsPerYear * m.k / YEAR_MS, top = m.cy - AGE_TOP * m.k;
+    function x(date) { return clamp(m.cx + (date - t) * pxPerMs, 0, m.width); }
+    bands.forEach(function(band, i) {
+      var from = x(band.from), to = i + 1 < bands.length ? x(bands[i + 1].from) : m.width;
+      band.rect.setAttribute('x', from.toFixed(1)); band.rect.setAttribute('width', (to - from).toFixed(1));
+      band.rect.setAttribute('y', top.toFixed(1));  band.rect.setAttribute('height', (2 * AGE_TOP * m.k).toFixed(1));
+      // The name stays centred on the part of the band that is on the page
+      band.text.setAttribute('x', ((from + to) / 2).toFixed(1)); band.text.setAttribute('y', (top - 6).toFixed(1));
+      band.text.setAttribute('visibility', to - from > band.text.getComputedTextLength() + 8 ? 'inherit' : 'hidden');
     });
   };
 }
@@ -524,15 +579,15 @@ function dayText(d) { return d.getDate() + ' ' + d.toLocaleString('en', { month:
 
 var spans = [];   // of all groups, as they share the space
 EVENT_GROUPS.forEach(function(group) {
-  group.shown = true;
+  group.shown = !!group.shown;
   group.events.forEach(function(e) {
-    var start = parseDay(e.date), end = e.end ? parseDay(e.end) : null;
+    var start = parseDay(e.date), end = e.ongoing ? new Date(+now) : e.end ? parseDay(e.end) : null;
     var event = { group: group, title: e.title, text: e.text, priority: e.priority,
       time: +start, end: end ? +end : +start, isSpan: !!end,
       when: e.when || (end ? yearRange(start.getFullYear(), end.getFullYear()) : dayText(start)) };
     // Height off the centre in dial units, or null to follow the group's wave
-    event.y = group.ring !== undefined ? null
-      : end ? spanY(e.title, event.time, event.end, spans) : scatterY(e.title);
+    event.y = end ? spanY(e.title, event.time, event.end, spans)
+      : group.ring !== undefined ? null : scatterY(e.title);
     if (end) spans.push(event);
     EVENTS.push(event);
   });
@@ -713,7 +768,7 @@ function addToggle(text, get, set, key, hasDots, hasSpans) {
       label.append(symbol);
     }
     label.append(text);
-    column.appendChild(label);
+    column.insertBefore(label, column.querySelector('a'));   // the article link stays last
     boxes.push(box);
     box.addEventListener('change', function() {
       set(box.checked);
@@ -732,14 +787,16 @@ addToggle('Orrery', function() { return showDial; }, function(on) {
   document.getElementById('live-wrapper').classList.toggle('dial-off', !on);
   document.querySelectorAll('.dial-hint').forEach(function(n) { n.textContent = on ? 'tap a planet or event' : 'tap an event'; });
 });
+addToggle('Ages', function() { return showAges; }, function(on) { showAges = on; });
 addToggle('Waves through planets', function() { return throughPlanets; }, function(on) { throughPlanets = on; });
+addToggle('Priority waves', function() { return priorityWaves; }, function(on) { priorityWaves = on; });
 
 // ── Drawing ───────────────────────────────────────────────────
-// Waves come before bars: the first wave drawn sets the opening span.
+// Ages come before bars: the first one measured sets the opening span.
 var almRings = makeRings('alm-rings', 'almanac', 640), cosRings = makeRings('cos-rings', 'cosmos', 640);
 var updates = [
-  almRings, makeWaves('alm-waves', 'alm-rings', '#1c1610', almRings), makeEvents('alm-events', 'alm-rings', almRings),
-  cosRings, makeWaves('cos-waves', 'cos-rings', '#c8a35d', cosRings), makeEvents('cos-events', 'cos-rings', cosRings),
+  almRings, makeAges('alm-ages', 'alm-rings'), makeWaves('alm-waves', 'alm-rings', '#1c1610', almRings), makeEvents('alm-events', 'alm-rings', almRings),
+  cosRings, makeAges('cos-ages', 'cos-rings'), makeWaves('cos-waves', 'cos-rings', '#c8a35d', cosRings), makeEvents('cos-events', 'cos-rings', cosRings),
   makeTimeBar('alm-time-bar'), makeTimeBar('cos-time-bar'),
 ];
 function draw() {

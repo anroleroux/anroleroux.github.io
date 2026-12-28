@@ -60,6 +60,14 @@
     .figure-numbering { margin: var(--ms1) 0 var(--ms3); }
     .figure-numbering p { font-family: var(--mono); font-size: var(--ts13); color: var(--ink-faint); margin: 0; line-height: 1.5; max-width: 60ch; }
 
+    /* ── Phase diagram ────────────────────────────────────────────── */
+    .phase-picks { display: flex; flex-wrap: wrap; gap: var(--ms-1); }
+    .phase-ring { max-width: 340px; margin: var(--ms1) auto; }
+    .phase-ring path { cursor: pointer; }
+    .interactions .phase-text { margin-top: var(--ms1); min-height: 7em; }
+    .phase-picks .react-btn { color: var(--ink-muted); }
+    .phase-picks .react-btn[aria-pressed=true] { opacity: 1; color: var(--accent); border-color: var(--accent); }
+
     /* ── Cosmos overrides ─────────────────────────────────────────── */
     .cosmos .gov-table th { color: var(--bone-faint); border-bottom-color: var(--bone-fainter); }
     .cosmos .gov-table td { border-bottom-color: var(--bone-fainter); color: var(--bone-muted); }
@@ -70,6 +78,8 @@
     .cosmos .charta .tick line, .cosmos .charta .domain { stroke: var(--bone-fainter); }
     .cosmos .figure-numbering p { color: var(--bone-faint); }
     .cosmos .charta .axis-label { fill: var(--bone-muted); }
+    .cosmos .phase-picks .react-btn { color: var(--bone-muted); }
+    .cosmos .phase-picks .react-btn[aria-pressed=true] { color: var(--gold); border-color: var(--gold); }
     @media (max-width: 540px) {
       .gov-table th, .gov-table td { padding-right: var(--ms-2); }
       .gov-table td:first-child { white-space: normal; }
@@ -155,7 +165,7 @@
 
       <section>
         <h2 class="num">The Cycles</h2>
-        <p>A Smihula wave has two phases. In the innovation phase, a technological revolution creates new industries and pulls the economy out of the previous crisis. In the application phase, money moves from research to making the most of what already works, and the economy booms. In time the new industries become as ordinary as the old ones, markets fill up and profits fall. That crisis sets the stage for the next revolution.</p>
+        <p>Each wave starts with a technological revolution and ends in a crisis that clears the way for the next one. What happens in between is the subject of <span class="figure-number" data-fid="phases-section">section</span>.</p>
         <p><span class="figure-number" data-fid="waves">Table</span> lists the waves of the modern age, with the dates given on <a href="https://en.wikipedia.org/wiki/Smihula_waves">Wikipedia</a>. The length of a wave runs from the start of its revolution to the start of the next one.</p>
         <div class="table-numbering figure-numbering ref num" data-fig="waves" data-label="Table"><p>Smihula’s waves of the modern age.</p></div>
         <table class="gov-table">
@@ -173,6 +183,32 @@
       </section>
 
       <section>
+        <h2 class="num ref" data-ref="phases-section">The Phases</h2>
+        <p>Smihula divides a wave into two main phases: innovation, when new technology is developed, and application, when it is put to use everywhere. In <a href="https://www.sav.sk/journals/uploads/04201200SPS_2_2011_D%20%20Smihula.pdf">a second paper from 2011</a> he follows the chain further, to the point where the economy is saturated and falls into crisis. That gives four phases, which run in a circle. Choose a wave and a phase in <span class="figure-number" data-fid="phases">Figure</span> to see when each one happened.</p>
+        <div class="interactions inlim phase-fig">
+          <div class="phase-picks phase-waves" role="group" aria-label="Wave"></div>
+          <div class="charta phase-ring"></div>
+          <div class="phase-picks phase-names" role="group" aria-label="Phase"></div>
+          <p class="phase-text" aria-live="polite"></p>
+        </div>
+        <div class="figure-numbering ref num" data-fig="phases" data-label="Figure"><p>The four phases of a wave, clockwise from the top. The full circle is one wave, whatever its length in years.</p></div>
+
+        <h3 class="num">Innovation</h3>
+        <p>The wave starts in the slump left by the previous one. The old industries no longer reward new investment, so money and talent take a chance on new ideas. Inventions then come in clusters, because one makes the next possible. The start is slow and easy to miss: Thomas Newcomen built his steam engine in the early 1700s, but it took about 70 years before steam engines were practical for general use. Once a few inventions work, many small companies try out many different designs, and whole new industries appear. By Smihula’s estimate this phase takes 50 to 65% of the wave.</p>
+
+        <h3 class="num">Application</h3>
+        <p>Now the main inventions exist, and the question changes from what is possible to how widely it can be used. Money moves from research to factories and large networks: canals, railways, airports or the internet. The economy booms even though fewer fundamental inventions are made. The many small companies of the first phase merge or disappear until a few large ones dominate.</p>
+
+        <h3 class="num">Saturation</h3>
+        <p>In time nearly everyone who can use the technology already has it. Railways show how this works. The first lines joined the largest cities and had plenty of passengers. Each later line joined smaller places, carried fewer people and earned less. The new industry becomes as ordinary as the ones before it, and its profits fall to the same level.</p>
+
+        <h3 class="num">Crisis</h3>
+        <p>When growth has depended on one group of technologies and that group has nothing more to give, the economy stagnates. Smihula places such periods around 1760–1780, the 1870s, the 1930s and 1973–1982, and he counts the crisis of 2008 as the end of the information wave. A crisis also makes people willing to take risks again, and the next revolution grows from that. This last step is Smihula’s explanation, not an established law.</p>
+
+        <p>The borders between the phases are less sharp than the circle suggests. The end of each innovation phase and the start of each crisis come from Smihula’s dates. He gives none for saturation, so the diagram starts it halfway between those two. For the current wave, everything after 2025 is an estimate based on the earlier waves and on the formula in <span class="figure-number" data-fid="sine-section">section</span>.</p>
+      </section>
+
+      <section>
         <h2 class="num">A Line or a Curve</h2>
         <p>Five wave lengths are known. <span class="figure-number" data-fid="fit">Figure</span> plots each one at the middle of its wave, with two ways to continue the pattern.</p>
         <div class="art-fig"><div class="charta fit-fig"></div></div>
@@ -184,7 +220,7 @@
       </section>
 
       <section>
-        <h2 class="num">A Sine that Speeds Up</h2>
+        <h2 class="num ref" data-ref="sine-section">A Sine that Speeds Up</h2>
         <p>To draw the wave we need a sine whose frequency changes over time. The frequency is the number of waves per year, \(f = 1/L\). Conveniently, one divided by an S-curve is again an S-curve, with the same width and a later middle:</p>
         <p>\[f(t) = \frac{1}{250} + \frac{\frac{1}{20} - \frac{1}{250}}{1 + e^{-(t - 1981)/78}}\]</p>
         <p>The middle moves by \(78 \ln\frac{250}{20} = 197\) years, from 1784 to 1981.</p>
@@ -264,7 +300,7 @@
 
       <section>
         <h2 class="num">The Cycles</h2>
-        <p>A Smihula wave has two phases. In the innovation phase, a technological revolution creates new industries and pulls the economy out of the previous crisis. In the application phase, money moves from research to making the most of what already works, and the economy booms. In time the new industries become as ordinary as the old ones, markets fill up and profits fall. That crisis sets the stage for the next revolution.</p>
+        <p>Each wave starts with a technological revolution and ends in a crisis that clears the way for the next one. What happens in between is the subject of <span class="figure-number" data-fid="phases-section">section</span>.</p>
         <p><span class="figure-number" data-fid="waves">Table</span> lists the waves of the modern age, with the dates given on <a href="https://en.wikipedia.org/wiki/Smihula_waves">Wikipedia</a>. The length of a wave runs from the start of its revolution to the start of the next one.</p>
         <div class="table-numbering figure-numbering ref num" data-fig="waves" data-label="Table"><p>Smihula’s waves of the modern age.</p></div>
         <table class="gov-table">
@@ -282,6 +318,32 @@
       </section>
 
       <section>
+        <h2 class="num ref" data-ref="phases-section">The Phases</h2>
+        <p>Smihula divides a wave into two main phases: innovation, when new technology is developed, and application, when it is put to use everywhere. In <a href="https://www.sav.sk/journals/uploads/04201200SPS_2_2011_D%20%20Smihula.pdf">a second paper from 2011</a> he follows the chain further, to the point where the economy is saturated and falls into crisis. That gives four phases, which run in a circle. Choose a wave and a phase in <span class="figure-number" data-fid="phases">Figure</span> to see when each one happened.</p>
+        <div class="interactions inlim phase-fig">
+          <div class="phase-picks phase-waves" role="group" aria-label="Wave"></div>
+          <div class="charta phase-ring"></div>
+          <div class="phase-picks phase-names" role="group" aria-label="Phase"></div>
+          <p class="phase-text" aria-live="polite"></p>
+        </div>
+        <div class="figure-numbering ref num" data-fig="phases" data-label="Figure"><p>The four phases of a wave, clockwise from the top. The full circle is one wave, whatever its length in years.</p></div>
+
+        <h3 class="num">Innovation</h3>
+        <p>The wave starts in the slump left by the previous one. The old industries no longer reward new investment, so money and talent take a chance on new ideas. Inventions then come in clusters, because one makes the next possible. The start is slow and easy to miss: Thomas Newcomen built his steam engine in the early 1700s, but it took about 70 years before steam engines were practical for general use. Once a few inventions work, many small companies try out many different designs, and whole new industries appear. By Smihula’s estimate this phase takes 50 to 65% of the wave.</p>
+
+        <h3 class="num">Application</h3>
+        <p>Now the main inventions exist, and the question changes from what is possible to how widely it can be used. Money moves from research to factories and large networks: canals, railways, airports or the internet. The economy booms even though fewer fundamental inventions are made. The many small companies of the first phase merge or disappear until a few large ones dominate.</p>
+
+        <h3 class="num">Saturation</h3>
+        <p>In time nearly everyone who can use the technology already has it. Railways show how this works. The first lines joined the largest cities and had plenty of passengers. Each later line joined smaller places, carried fewer people and earned less. The new industry becomes as ordinary as the ones before it, and its profits fall to the same level.</p>
+
+        <h3 class="num">Crisis</h3>
+        <p>When growth has depended on one group of technologies and that group has nothing more to give, the economy stagnates. Smihula places such periods around 1760–1780, the 1870s, the 1930s and 1973–1982, and he counts the crisis of 2008 as the end of the information wave. A crisis also makes people willing to take risks again, and the next revolution grows from that. This last step is Smihula’s explanation, not an established law.</p>
+
+        <p>The borders between the phases are less sharp than the circle suggests. The end of each innovation phase and the start of each crisis come from Smihula’s dates. He gives none for saturation, so the diagram starts it halfway between those two. For the current wave, everything after 2025 is an estimate based on the earlier waves and on the formula in <span class="figure-number" data-fid="sine-section">section</span>.</p>
+      </section>
+
+      <section>
         <h2 class="num">A Line or a Curve</h2>
         <p>Five wave lengths are known. <span class="figure-number" data-fid="fit">Figure</span> plots each one at the middle of its wave, with two ways to continue the pattern.</p>
         <div class="art-fig"><div class="charta fit-fig"></div></div>
@@ -293,7 +355,7 @@
       </section>
 
       <section>
-        <h2 class="num">A Sine that Speeds Up</h2>
+        <h2 class="num ref" data-ref="sine-section">A Sine that Speeds Up</h2>
         <p>To draw the wave we need a sine whose frequency changes over time. The frequency is the number of waves per year, \(f = 1/L\). Conveniently, one divided by an S-curve is again an S-curve, with the same width and a later middle:</p>
         <p>\[f(t) = \frac{1}{250} + \frac{\frac{1}{20} - \frac{1}{250}}{1 + e^{-(t - 1981)/78}}\]</p>
         <p>The middle moves by \(78 \ln\frac{250}{20} = 197\) years, from 1784 to 1981.</p>
@@ -338,7 +400,7 @@
 <script src="index.js"></script>
 <script src="orrery.js"></script>
 <script>
-// Both figures use the Orrery's own wave functions (orrery.js), so they always match it.
+// The figures use the Orrery's own wave functions (orrery.js), so they always match it.
 var STARTS = [1600, 1780, 1880, 1940, 1985, 2015];
 var WAVES = STARTS.slice(1).map(function(end, i) {
   return { mid: (STARTS[i] + end) / 2, years: end - STARTS[i] };
@@ -423,7 +485,88 @@ function waveFigure(svg, W, c, el, tick, curve) {
   });
 }
 
+// The four phases of each wave: the years in which innovation, application, saturation and
+// crisis start, then the end of the wave. Smihula dates the end of the innovation phase and
+// the crisis; saturation starts halfway between them.
+var PHASES = [
+  { name: 'Innovation',  text: 'A technological revolution. Inventions come in clusters, many small companies try out new designs, and new industries lead the economy out of the last crisis.' },
+  { name: 'Application', text: 'An economic boom. Money moves from research to factories and networks that bring the new technology to everyone, and a few large companies take over.' },
+  { name: 'Saturation',  text: 'The technology is everywhere. Each new investment reaches fewer new customers, and profits fall to the level of the older industries.' },
+  { name: 'Crisis',      text: 'The economy stagnates. Old technology no longer brings growth, which makes people willing to take risks on new ideas and starts the next wave.' }
+];
+var NEXT_START = Math.round(smihulaYearAt(1));   // the formula's start of the seventh wave
+var PHASE_WAVES = [[1600, 1740, 1760], [1780, 1840, 1870], [1880, 1920, 1930], [1940, 1970, 1973], [1985, 2000, 2008], [2015, 2025]]
+  .map(function(w, i, all) {
+    var end = i < 5 ? all[i + 1][0] : NEXT_START;
+    // The current wave has no crisis yet: use the average share of the earlier ones
+    var share = [20 / 180, 10 / 100, 10 / 60, 12 / 45, 7 / 30].reduce(function(a, b) { return a + b / 5; }, 0);
+    var crisis = i < 5 ? w[2] : Math.round(end - share * (end - w[0]));
+    return [w[0], w[1], (w[1] + crisis) / 2, crisis, end];
+  });
+var nowYear = 1970 + Date.now() / (365.25 * 86400000);
+var picked = { wave: 5, phase: 0 };
+PHASE_WAVES[5].forEach(function(start, i) { if (i < 4 && nowYear >= start) picked.phase = i; });
+
+function phaseFigure(svg, W, c, el) {
+  var w = PHASE_WAVES[picked.wave], C = W / 2, R = C - 30, r = R - 42;
+  function point(year, radius) {
+    var a = 2 * Math.PI * (year - w[0]) / (w[4] - w[0]);
+    return [C + radius * Math.sin(a), C - radius * Math.cos(a)];
+  }
+  function mid(i) { return (w[i] + w[i + 1]) / 2; }
+  svg.setAttribute('aria-label', 'A circle divided into the four phases of the wave that started in ' + w[0] + '.');
+  PHASES.forEach(function(phase, i) {
+    var on = i === picked.phase, big = (w[i + 1] - w[i]) / (w[4] - w[0]) > 0.5 ? 1 : 0;
+    var arc = el('path', {
+      d: 'M ' + point(w[i], R) + ' A ' + [R, R, 0, big, 1] + ' ' + point(w[i + 1], R) +
+         ' L ' + point(w[i + 1], r) + ' A ' + [r, r, 0, big, 0] + ' ' + point(w[i], r) + ' Z',
+      fill: on ? c.main : c.other, 'fill-opacity': on ? 1 : 0.25, stroke: c.bg, 'stroke-width': 3
+    });
+    arc.addEventListener('click', function() { pick('phase', i); });
+    var at = point(mid(i), (R + r) / 2);
+    el('text', { x: at[0], y: at[1] + 4, 'text-anchor': 'middle', fill: on ? c.bg : c.dot,
+                 'font-family': 'var(--mono)', 'font-size': 12, 'pointer-events': 'none' }, i + 1);
+  });
+  el('text', { 'class': 'axis-label', x: C, y: 18, 'text-anchor': 'middle' }, w[0]);
+  if (nowYear >= w[0] && nowYear < w[4]) {
+    var dot = point(nowYear, R), label = point(nowYear, R + 18);
+    el('circle', { cx: dot[0], cy: dot[1], r: 5, fill: c.dot, stroke: c.bg, 'stroke-width': 2 });
+    el('text', { 'class': 'axis-label', x: label[0], y: label[1] + 4, 'text-anchor': 'middle' }, 'now');
+  }
+  var from = Math.round(w[picked.phase]), to = Math.round(w[picked.phase + 1]), guess = picked.wave === 5;
+  el('text', { 'class': 'panel-title', x: C, y: C - 14, 'text-anchor': 'middle' }, PHASES[picked.phase].name);
+  el('text', { 'class': 'axis-label', x: C, y: C + 6, 'text-anchor': 'middle' }, from + '–' + to + (guess ? '?' : ''));
+  el('text', { 'class': 'axis-label', x: C, y: C + 24, 'text-anchor': 'middle' }, 'wave of ' + (w[4] - w[0]) + ' years' + (guess ? '?' : ''));
+}
+
+function drawPhases() {
+  document.querySelectorAll('.phase-fig').forEach(function(fig) {
+    fig.querySelectorAll('.react-btn').forEach(function(b) { b.setAttribute('aria-pressed', picked[b.dataset.kind] === +b.dataset.i); });
+    fig.querySelector('.phase-text').textContent = PHASES[picked.phase].text;
+  });
+  ['alm', 'cos'].forEach(function(layer) {
+    var W = document.querySelector('#' + layer + '-layer .phase-ring').clientWidth;
+    drawFigure(layer, 'phase-ring', W, phaseFigure);
+  });
+}
+function pick(kind, i) { picked[kind] = i; drawPhases(); }
+
+function addPicks(selector, kind, labels) {
+  document.querySelectorAll(selector).forEach(function(box) {
+    labels.forEach(function(label, i) {
+      var b = document.createElement('button');
+      b.className = 'react-btn'; b.type = 'button'; b.textContent = label;
+      b.dataset.kind = kind; b.dataset.i = i;
+      b.addEventListener('click', function() { pick(kind, i); });
+      box.appendChild(b);
+    });
+  });
+}
+addPicks('.phase-waves', 'wave', PHASE_WAVES.map(function(w) { return w[0]; }));
+addPicks('.phase-names', 'phase', PHASES.map(function(p, i) { return (i + 1) + ' ' + p.name; }));
+
 function drawFigures() {
+  drawPhases();
   ['alm', 'cos'].forEach(function(layer) {
     drawFigure(layer, 'fit-fig', 315, fitFigure);
     drawFigure(layer, 'wave-fig', 215, waveFigure);

@@ -53,9 +53,10 @@
     flex: 1 0 auto; position: relative; box-sizing: border-box; padding: var(--ms2) 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
-  .orrery-stage h1 { margin: 0 0 var(--ms0); padding: 0; font-weight: 400; }
+  .orrery-stage h1 { margin: 0; padding: 0; font-weight: 400; }
+  .orrery-stage .art-lede { margin: var(--ms-2) var(--ms1) var(--ms1); max-width: none; text-align: center; text-wrap: balance; }
   /* Fit the dial and time bar on one screen */
-  .orrery-stage #alm-rings svg, .orrery-stage #cos-rings svg { height: clamp(300px, calc(100svh - 5 * var(--ms6) + var(--ms2)), 640px); }
+  .orrery-stage #alm-rings svg, .orrery-stage #cos-rings svg { height: clamp(300px, calc(100svh - 5 * var(--ms6)), 640px); }
   /* Hidden, but keeping its space: the waves are placed by it */
   .dial-off #alm-rings, .dial-off #cos-rings { visibility: hidden; }
 
@@ -192,6 +193,7 @@
       <svg class="orrery-ages" id="alm-ages" aria-hidden="true"></svg>
       <svg class="orrery-waves" id="alm-waves" aria-hidden="true"></svg>
       <h1 class="alm-section-num">Time Orrery</h1>
+      <p class="art-lede">Teach us to number our days, that we may gain a heart of wisdom</p>
       <div id="alm-rings"></div>
       <svg class="orrery-events" id="alm-events"></svg>
       <p class="dial-hint">tap a planet or event</p>
@@ -242,6 +244,7 @@
       <svg class="orrery-ages" id="cos-ages" aria-hidden="true"></svg>
       <svg class="orrery-waves" id="cos-waves" aria-hidden="true"></svg>
       <h1 class="cos-section-eyebrow">Time Orrery</h1>
+      <p class="art-lede">Teach us to number our days, that we may gain a heart of wisdom</p>
       <div id="cos-rings"></div>
       <svg class="orrery-events" id="cos-events"></svg>
       <p class="dial-hint">tap a planet or event</p>
@@ -287,6 +290,8 @@ var throughPlanets = false;
 // run through, so `throughPlanets` has no effect
 var showDial = true;
 function wavesShifted() { return throughPlanets && showDial; }
+// Can narrow the waves down to the main ones. A clicked planet's wave still shows.
+var priorityWaves = false, PRIORITY = [0, 3, 4];   // Smihula, solar and lunar, as indexes into RADII
 var START_UNITS_PER_YEAR = 10;   // opening scale, in dial units (outer ring radius = 240)
 
 // A wave fades out as zooming out shortens it, from FADE_FROM_PX down to nothing at
@@ -367,7 +372,7 @@ function makeWaves(svgId, ringsId, colour, updateRings) {
     // Redraw only once the waves have moved visibly
     var moment = Math.floor(now / Math.min(3600000, 0.05 / unitsPerYear * YEAR_MS));
     var selected = updateRings.selected();
-    var key = [throughPlanets, showDial, selected, m.width, m.height, m.cx, m.cy, k, spanMs, moment].join();
+    var key = [throughPlanets, priorityWaves, showDial, selected, m.width, m.height, m.cx, m.cy, k, spanMs, moment].join();
     if (key === drawn) return;
     drawn = key;
 
@@ -383,7 +388,7 @@ function makeWaves(svgId, ringsId, colour, updateRings) {
       var wave = period * unitsPerYear;
 
       var solid = i === selected;
-      var fade = solid || i === SMIHULA ? 1 : clamp((wave * k - FADE_TO_PX) / (FADE_FROM_PX - FADE_TO_PX), 0, 1);
+      var fade = solid ? 1 : priorityWaves && PRIORITY.indexOf(i) < 0 ? 0 : i === SMIHULA ? 1 : clamp((wave * k - FADE_TO_PX) / (FADE_FROM_PX - FADE_TO_PX), 0, 1);
       path.setAttribute('visibility', fade ? 'visible' : 'hidden');
       [links[i], joints[i]].forEach(function(n) {
         n.setAttribute('visibility', fade && showDial && !throughPlanets ? 'visible' : 'hidden');
@@ -783,6 +788,7 @@ addToggle('Orrery', function() { return showDial; }, function(on) {
 });
 addToggle('Ages', function() { return showAges; }, function(on) { showAges = on; });
 addToggle('Waves through planets', function() { return throughPlanets; }, function(on) { throughPlanets = on; });
+addToggle('Priority waves', function() { return priorityWaves; }, function(on) { priorityWaves = on; });
 
 // ── Drawing ───────────────────────────────────────────────────
 // Ages come before bars: the first one measured sets the opening span.

@@ -53,8 +53,10 @@
     flex: 1 0 auto; position: relative; box-sizing: border-box; padding: var(--ms2) 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
-  .orrery-stage h1 { margin: 0; padding: 0; font-weight: 400; }
-  .orrery-stage .art-lede { margin: var(--ms-2) var(--ms1) var(--ms1); max-width: none; text-align: center; text-wrap: balance; }
+  .orrery-stage h1 { margin: 0 0 var(--ms0); padding: 0; font-weight: 400; }
+  .orrery-verse { margin: 0 var(--ms1) var(--ms0); font-size: var(--ts15); line-height: 1.75; text-align: center; text-wrap: balance; }
+  .almanac .orrery-verse { color: var(--ink-muted); }
+  .cosmos .orrery-verse { color: var(--bone-muted); }
   /* Fit the dial and time bar on one screen */
   .orrery-stage #alm-rings svg, .orrery-stage #cos-rings svg { height: clamp(300px, calc(100svh - 5 * var(--ms6)), 640px); }
   /* Hidden, but keeping its space: the waves are placed by it */
@@ -102,6 +104,7 @@
   .time-toggles { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--ms1); margin-top: var(--ms-1); }
   .time-groups, .time-options { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ms-4); }
   .time-toggles label { display: flex; align-items: center; gap: var(--ms-4); cursor: pointer; }
+  .time-options a { color: inherit; }
   .time-toggles input { margin: 0; cursor: pointer; }
   .almanac .time-toggles input { accent-color: var(--accent); }
   .cosmos .time-toggles input { accent-color: var(--gold); color-scheme: dark; }
@@ -192,8 +195,8 @@
     <main class="orrery-stage">
       <svg class="orrery-ages" id="alm-ages" aria-hidden="true"></svg>
       <svg class="orrery-waves" id="alm-waves" aria-hidden="true"></svg>
+      <p class="orrery-verse">Teach us to number our days, that we may gain a heart of wisdom</p>
       <h1 class="alm-section-num">Time Orrery</h1>
-      <p class="art-lede">Teach us to number our days, that we may gain a heart of wisdom</p>
       <div id="alm-rings"></div>
       <svg class="orrery-events" id="alm-events"></svg>
       <p class="dial-hint">tap a planet or event</p>
@@ -206,9 +209,8 @@
         </div>
         <div class="time-labels"><span class="time-from"></span><span class="time-mid"></span><span class="time-to"></span></div>
         <div class="time-help"><span>drag ends to zoom · slide to travel</span><button class="sp-scrub-btn time-now">now</button></div>
-        <div class="time-toggles"><div class="time-groups"></div><div class="time-options"></div></div>
+        <div class="time-toggles"><div class="time-groups"></div><div class="time-options"><a href="smihula.html">About the Smihula wave →</a></div></div>
       </div>
-      <a href="smihula.html" class="alm-cta-btn">About the Smihula wave →</a>
     </main>
 
     <footer class="alm-foot">
@@ -243,8 +245,8 @@
     <main class="orrery-stage">
       <svg class="orrery-ages" id="cos-ages" aria-hidden="true"></svg>
       <svg class="orrery-waves" id="cos-waves" aria-hidden="true"></svg>
+      <p class="orrery-verse">Teach us to number our days, that we may gain a heart of wisdom</p>
       <h1 class="cos-section-eyebrow">Time Orrery</h1>
-      <p class="art-lede">Teach us to number our days, that we may gain a heart of wisdom</p>
       <div id="cos-rings"></div>
       <svg class="orrery-events" id="cos-events"></svg>
       <p class="dial-hint">tap a planet or event</p>
@@ -257,9 +259,8 @@
         </div>
         <div class="time-labels"><span class="time-from"></span><span class="time-mid"></span><span class="time-to"></span></div>
         <div class="time-help"><span>drag ends to zoom · slide to travel</span><button class="sp-scrub-btn time-now">now</button></div>
-        <div class="time-toggles"><div class="time-groups"></div><div class="time-options"></div></div>
+        <div class="time-toggles"><div class="time-groups"></div><div class="time-options"><a href="smihula.html">About the Smihula wave →</a></div></div>
       </div>
-      <a href="smihula.html" class="cos-cta-btn">About the Smihula wave →</a>
     </main>
 
     <footer class="cos-foot">
@@ -291,7 +292,7 @@ var throughPlanets = false;
 var showDial = true;
 function wavesShifted() { return throughPlanets && showDial; }
 // Can narrow the waves down to the main ones. A clicked planet's wave still shows.
-var priorityWaves = false, PRIORITY = [0, 3, 4];   // Smihula, solar and lunar, as indexes into RADII
+var priorityWaves = true, PRIORITY = [0, 3, 4];   // Smihula, solar and lunar, as indexes into RADII
 var START_UNITS_PER_YEAR = 10;   // opening scale, in dial units (outer ring radius = 240)
 
 // A wave fades out as zooming out shortens it, from FADE_FROM_PX down to nothing at
@@ -420,7 +421,7 @@ function makeWaves(svgId, ringsId, colour, updateRings) {
 }
 
 // ── Ages ──────────────────────────────────────────────────────
-var showAges = true;
+var showAges = false;
 var AGE_TOP = 256;   // half the height of the bands, in dial units: just past the outer ring
 
 function makeAges(svgId, ringsId) {
@@ -578,7 +579,7 @@ function dayText(d) { return d.getDate() + ' ' + d.toLocaleString('en', { month:
 
 var spans = [];   // of all groups, as they share the space
 EVENT_GROUPS.forEach(function(group) {
-  group.shown = true;
+  group.shown = !!group.shown;
   group.events.forEach(function(e) {
     var start = parseDay(e.date), end = e.ongoing ? new Date(+now) : e.end ? parseDay(e.end) : null;
     var event = { group: group, title: e.title, text: e.text, priority: e.priority,
@@ -767,7 +768,7 @@ function addToggle(text, get, set, key, hasDots, hasSpans) {
       label.append(symbol);
     }
     label.append(text);
-    column.appendChild(label);
+    column.insertBefore(label, column.querySelector('a'));   // the article link stays last
     boxes.push(box);
     box.addEventListener('change', function() {
       set(box.checked);

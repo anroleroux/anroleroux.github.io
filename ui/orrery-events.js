@@ -3,6 +3,7 @@
 //   ring      the wave the group rides on, as an index into RADII (0 = Smihula);
 //             leave it out to scatter the group at random heights instead. Spans are
 //             always scattered
+//   shown     true switches the group on when the page opens
 //   key       names the group's colour: .event-<key> in orrery.html
 //   date      YYYY-MM-DD, or -YYYY-MM-DD for BC (-44-03-15 is in 44 BC); add `when` to show other text, e.g. for approximate dates
 //   end       YYYY-MM-DD; makes the event a span, drawn as a line instead of a dot
@@ -16,7 +17,7 @@
 // Dates and descriptions were checked against Wikipedia, Wikidata and web sources in
 // December 2026. Where sources disagree, the most widely supported date is used.
 var EVENT_GROUPS = [
-  { name: 'Technology', key: 'technology', ring: 0, events: [
+  { name: 'Technology', key: 'technology', shown: true, ring: 0, events: [
     { date: '105-01-01', when: 'around AD 105', priority: 2, title: 'Paper', text: 'The Chinese court official Cai Lun is credited with improving papermaking.' },
     { date: '868-05-11', priority: 3, title: 'Printed book', text: 'The Diamond Sutra is printed in China, the oldest printed book that carries a date.' },
     { date: '1044-01-01', when: '1044', priority: 3, title: 'Gunpowder', text: 'A Chinese military manual records the first known written recipes for gunpowder.' },
@@ -237,7 +238,7 @@ var EVENT_GROUPS = [
     { date: '2015-12-12', priority: 2, title: 'Paris Agreement', text: 'Nearly every country agrees to act to limit global warming.' },
     { date: '2020-01-31', priority: 3, title: 'Brexit', text: 'The United Kingdom leaves the European Union.' },
   ] },
-  { name: 'Early modern', key: 'earlymodern', brief: true, events: [
+  { name: 'Early modern', key: 'earlymodern', shown: true, brief: true, events: [
     { date: '1451-09-01', when: '1451 – 1506', end: '1506-05-20', priority: 2, title: 'Columbus', text: 'Italian sailor in the service of Spain whose voyages linked Europe and the Americas.' },
     { date: '1452-04-15', end: '1519-05-02', priority: 1, title: 'Leonardo da Vinci', text: 'Italian painter of the Mona Lisa, who filled his notebooks with inventions and anatomy.' },
     { date: '1475-03-06', end: '1564-02-18', priority: 2, title: 'Michelangelo', text: 'Italian artist who carved David and painted the ceiling of the Sistine Chapel.' },
@@ -265,7 +266,7 @@ var EVENT_GROUPS = [
     { date: '1755-11-01', priority: 3, title: 'Lisbon earthquake', text: 'An earthquake, tsunami and fire destroy Lisbon and shake Europe’s faith in a kindly order.' },
     { date: '1776-03-09', priority: 3, title: 'Wealth of Nations', text: 'Adam Smith explains how markets and the division of labour create wealth.' },
   ] },
-  { name: 'Middle Ages', key: 'medieval', brief: true, events: [
+  { name: 'Middle Ages', key: 'medieval', shown: true, brief: true, events: [
     { date: '224-04-28', when: 'AD 224 – 651', end: '651-01-01', priority: 2, title: 'Sasanian Empire', text: 'The last great Persian empire before Islam, and Rome’s main rival in the east.' },
     { date: '250-01-02', when: 'around AD 250 – 900', end: '900-01-01', priority: 2, title: 'Classic Maya', text: 'Maya cities such as Tikal and Palenque flourish in Central America and Mexico.' },
     { date: '320-01-01', when: 'around AD 320 – 550', end: '550-01-02', priority: 2, title: 'Gupta Empire', text: 'A golden age of science, art and literature in northern India.' },
@@ -358,7 +359,7 @@ var EVENT_GROUPS = [
   ] },
   // Dates are estimates. Before the kings they follow the Bible’s own count (1 Kings 6:1);
   // many scholars place Moses and the Exodus in the 13th century BC instead.
-  { name: 'Biblical era', key: 'bible', brief: true, events: [
+  { name: 'Biblical era', key: 'bible', shown: true, brief: true, events: [
     { date: '-1526-01-01', when: 'estimated 1526 – 1406 BC', end: '-1406-01-01', priority: 1, title: 'Moses', text: 'Led the Israelites out of Egypt and received the Ten Commandments. Many scholars see him as a legendary figure, or place him in the 13th century BC.' },
     { date: '-1529-01-01', when: 'estimated 1529 – 1406 BC', end: '-1406-06-01', priority: 3, title: 'Aaron', text: 'Elder brother of Moses and first high priest of Israel.' },
     { date: '-1480-01-01', when: 'estimated 1480 – 1370 BC', end: '-1370-01-01', priority: 2, title: 'Joshua', text: 'Followed Moses as leader and brought the Israelites into Canaan.' },

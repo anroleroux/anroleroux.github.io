@@ -7,26 +7,28 @@ var MOON_SYN_MS = 29.53058867 * 86400000;
 
 var RADII = [240, 204, 168, 134, 102, 72, 44];
 
-// Smihula wave: a sine whose cycles shorten along an S-curve, from SM_LONG years in the
-// distant past to SM_SHORT in the far future. The frequency is then an S-curve too, and
-// adding it up over time (its integral) gives the phase exactly. SM_MID and SM_WIDTH are
-// fitted to the years Smihula's waves began: 1600, 1780, 1880, 1940, 1985 and 2015. The two
-// limits are a choice, as six dates cannot settle them. Explained in smihula.html.
+// Smihula wave: a sine whose cycles keep getting shorter. Their length follows a hyperbola:
+// far before SM_ZERO it falls along a straight line, SM_SLOPE years per year, and later it
+// bends towards zero without reaching it. The slope and SM_ZERO are fitted to the years
+// Smihula's waves began, from 1900 BC to 2015. SM_BEND, how gradual the bend is, is a choice,
+// as the bend lies in the future. Explained in smihula.html.
 var SMIHULA_START = Date.UTC(2015, 0, 1);
-var SM_LONG = 250, SM_SHORT = 20;    // cycle lengths at the extremes (years)
-var SM_MID = 1981, SM_WIDTH = 78;    // middle and width of the frequency's S-curve (years)
-var SM_RISE = 1 / SM_SHORT - 1 / SM_LONG;
-
-// Cycles per year around year t
-function smihulaFreq(t) { return 1 / SM_LONG + SM_RISE / (1 + Math.exp((SM_MID - t) / SM_WIDTH)); }
+var SM_SLOPE = 0.443, SM_ZERO = 2061, SM_BEND = 40;
 
 // Length in years of the cycle around year t
-function smihulaCycleYears(t) { return 1 / smihulaFreq(t); }
+function smihulaCycleYears(t) {
+  var u = SM_ZERO - t;
+  return SM_SLOPE / 2 * (u + Math.hypot(u, SM_BEND));
+}
 
-// Cycles since 2015 (negative = past, positive = future): the integral of smihulaFreq
+// Cycles since 2015 (negative = past, positive = future): the exact integral of
+// 1 / smihulaCycleYears
 function smihulaGlobalPhase(t) {
-  function rise(t) { return SM_WIDTH * Math.log(1 + Math.exp((t - SM_MID) / SM_WIDTH)); }
-  return (t - 2015) / SM_LONG + SM_RISE * (rise(t) - rise(2015));
+  function sum(t) {
+    var u = SM_ZERO - t;
+    return u * (Math.hypot(u, SM_BEND) - u) / (SM_BEND * SM_BEND) + Math.asinh(u / SM_BEND);
+  }
+  return (sum(2015) - sum(t)) / SM_SLOPE;
 }
 function smihulaCycleFrac(now) {
   var phase = smihulaGlobalPhase(2015 + (now - SMIHULA_START) / (365.25 * 86400000));
@@ -81,7 +83,7 @@ function getRingData(now) {
   var smStart = smihulaYearAt(smCycle), smLength = smihulaYearAt(smCycle + 1) - smStart;
   return [
     { frac: smihulaCycleFrac(now), name: 'Smihula wave',
-      value: 'year ' + Math.max(0, smYear - smStart).toFixed(1) + ' / ' + Math.round(smLength), note: 'wave of innovation, since ' + yearName(Math.round(smStart)) },
+      value: 'year ' + Math.max(0, smYear - smStart).toFixed(1) + ' / ' + (smLength < 10 ? smLength.toFixed(1) : Math.round(smLength)), note: 'wave of innovation, since ' + yearName(Math.round(smStart)) },
     { frac: inCentury / 100, name: 'Century',
       value: 'year ' + Math.floor(inCentury) + ' / 100', note: Math.floor(inCentury) + '% of the century' },
     { frac: inDecade / 10, name: 'Decade',
